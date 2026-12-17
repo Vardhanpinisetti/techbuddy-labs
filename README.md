@@ -1,50 +1,148 @@
 # TechBuddy Labs
 
-[Live site](https://vardhanpinisetti.github.io/techbuddy-labs/) · [Login](https://vardhanpinisetti.github.io/techbuddy-labs/login/) · [Sign up](https://vardhanpinisetti.github.io/techbuddy-labs/signup/) · [Forgot password](https://vardhanpinisetti.github.io/techbuddy-labs/forgot-password/)
+An interactive technology studio website with a deep-ocean dark theme and a sunlit tropical light theme. Explore the services, try a project inquiry, or walk through the account screens.
 
-![TechBuddy Labs desktop preview](screenshots/dark-1440.png)
+**[Open the live website](https://vardhanpinisetti.github.io/techbuddy-labs/)** · [Download ZIP](https://github.com/Vardhanpinisetti/techbuddy-labs/archive/refs/heads/main.zip) · [Run locally](#run-locally) · [See all four pages](#page-gallery)
 
-Responsive React and TypeScript landing page with Vite, Tailwind CSS, Framer Motion, Lucide and SVG. All fonts and artwork are served locally.
+> **Demo only.** Use sample details. The forms validate your entries in the browser. They do not create accounts, sign you in, save passwords, or send emails.
 
-## Local setup
+## Page gallery
 
-Use Node.js 22.12+ or Node 24 and npm. Run these commands in the project directory.
+Use the sun/moon switch in the upper-right corner to change themes. The site starts in dark mode and remembers your choice across pages and refreshes. Select any screenshot to enlarge it, or use the links below it to see the mobile layout.
+
+### [Landing page](https://vardhanpinisetti.github.io/techbuddy-labs/)
+
+Explore the five services, then select a card to open the contact form with the subject filled in. **Get Started** and **Start a Project** also take you to Contact.
+
+| Dark mode | Light mode |
+| :---: | :---: |
+| [![Landing page in dark mode](screenshots/dark-1440.png)](screenshots/dark-1440.png) | [![Landing page in light mode](screenshots/light-1440.png)](screenshots/light-1440.png) |
+| [Mobile preview · dark](screenshots/dark-390.png) | [Mobile preview · light](screenshots/light-390.png) |
+
+### [Login](https://vardhanpinisetti.github.io/techbuddy-labs/login/)
+
+Select **Log In** in the main navigation. Try showing or hiding a sample password, then follow **Create Account** or **Forgot Password?**. **Remember Me** demonstrates the control without saving a session.
+
+| Dark mode | Light mode |
+| :---: | :---: |
+| [![Login in dark mode](screenshots/auth/login-dark-1440.png)](screenshots/auth/login-dark-1440.png) | [![Login in light mode](screenshots/auth/login-light-1440.png)](screenshots/auth/login-light-1440.png) |
+| [Mobile preview · dark](screenshots/auth/login-dark-390.png) | [Mobile preview · light](screenshots/auth/login-light-390.png) |
+
+### [Sign Up](https://vardhanpinisetti.github.io/techbuddy-labs/signup/)
+
+Enter a name, a sample email address, and a password of at least eight characters. The strength meter appears as you type. Try entering a different confirmation to see the mismatch warning.
+
+| Dark mode | Light mode |
+| :---: | :---: |
+| [![Sign Up in dark mode](screenshots/auth/signup-dark-1440.png)](screenshots/auth/signup-dark-1440.png) | [![Sign Up in light mode](screenshots/auth/signup-light-1440.png)](screenshots/auth/signup-light-1440.png) |
+| [Mobile preview · dark](screenshots/auth/signup-dark-390.png) | [Mobile preview · light](screenshots/auth/signup-light-390.png) |
+
+### [Forgot Password](https://vardhanpinisetti.github.io/techbuddy-labs/forgot-password/)
+
+Enter a sample email address and select **Send Reset Link** to preview the confirmation. **Back to Log In** returns you to the login form.
+
+| Dark mode | Light mode |
+| :---: | :---: |
+| [![Forgot Password in dark mode](screenshots/auth/forgot-password-dark-1440.png)](screenshots/auth/forgot-password-dark-1440.png) | [![Forgot Password in light mode](screenshots/auth/forgot-password-light-1440.png)](screenshots/auth/forgot-password-light-1440.png) |
+| [Mobile preview · dark](screenshots/auth/forgot-password-dark-390.png) | [Mobile preview · light](screenshots/auth/forgot-password-light-390.png) |
+
+## Run locally
+
+You can run the downloaded ZIP without Git, a GitHub account, a database, API keys, or an `.env` file. You’ll need an internet connection for the initial dependency installation.
+
+### 1. Download and extract the project
+
+1. [Download the ZIP](https://github.com/Vardhanpinisetti/techbuddy-labs/archive/refs/heads/main.zip) or select **Code → Download ZIP** on the GitHub repository.
+2. On Windows, right-click the ZIP and choose **Extract All**. On macOS, double-click it. On Linux, use your archive manager.
+3. Open the extracted `techbuddy-labs-main` folder. Look for `package.json`, `package-lock.json`, `src`, and `public`. If you see another folder instead, open it until you find those files.
+
+<details>
+<summary>Prefer Git? Clone the repository instead</summary>
+
+```sh
+git clone https://github.com/Vardhanpinisetti/techbuddy-labs.git
+cd techbuddy-labs
+```
+
+Continue with step 2 from this folder.
+
+</details>
+
+### 2. Install Node.js and open a terminal
+
+Install [Node.js 24](https://nodejs.org/en/download) with npm. This is the version used by the deployment workflow. If you just installed it, reopen your terminal.
+
+- **Windows** — With the project folder open in File Explorer, type `cmd` in the address bar and press Enter.
+- **macOS or Linux** — Open Terminal, type `cd ` with a trailing space, drag the project folder into the window, and press Enter.
+- **VS Code** — Select **File → Open Folder**, choose the folder containing `package.json`, then select **Terminal → New Terminal**.
+
+Check that both commands print version numbers.
+
+```sh
+node --version
+npm --version
+```
+
+### 3. Install dependencies
+
+Run this in the folder containing `package.json`. It installs the package versions recorded in `package-lock.json`.
 
 ```sh
 npm ci
+```
+
+Wait for the command to finish. You can skip this step on later runs unless the dependencies change.
+
+### 4. Start the development server
+
+```sh
 npm run dev -- --host 127.0.0.1 --port 5180
 ```
 
-Open [the local preview](http://127.0.0.1:5180). The navigation links scroll to the main sections. Select a service card to populate the inquiry subject.
+Keep the terminal open and follow the **Local** URL printed by Vite. Opening `index.html` directly skips the development server that processes React and TypeScript.
 
-## Checks
+| Page | Local address | Hosted version |
+| --- | --- | --- |
+| Landing page | [http://127.0.0.1:5180/](http://127.0.0.1:5180/) | [Open landing page](https://vardhanpinisetti.github.io/techbuddy-labs/) |
+| Login | [http://127.0.0.1:5180/login](http://127.0.0.1:5180/login) | [Open login](https://vardhanpinisetti.github.io/techbuddy-labs/login/) |
+| Sign Up | [http://127.0.0.1:5180/signup](http://127.0.0.1:5180/signup) | [Open sign up](https://vardhanpinisetti.github.io/techbuddy-labs/signup/) |
+| Forgot Password | [http://127.0.0.1:5180/forgot-password](http://127.0.0.1:5180/forgot-password) | [Open forgot password](https://vardhanpinisetti.github.io/techbuddy-labs/forgot-password/) |
 
-- `npm run lint` checks TypeScript and React hooks.
-- `npm run build` type-checks the source and writes the production site to `dist/`.
-- `npm run preview` serves the production bundle locally.
-- `npm test` uses Playwright with installed Google Chrome. It starts Vite if needed, checks both themes at 320, 375, 390, 768, 1024, 1280, 1440 and 1920 CSS pixels, checks console errors, tests theme persistence and the mobile inquiry flow and saves full-page PNGs in `screenshots/`.
+If port 5180 is busy, use the port Vite prints for all four links. The local URLs start at `/`. Only the hosted site uses the `/techbuddy-labs/` prefix.
 
-## Editing the prototype
+### 5. Stop or restart
 
-- `src/App.tsx` holds navigation, service and feature lists, qualitative highlights and footer. Replace social placeholders and preview notices with verified links and approved copy before release.
-- `public/assets/services/{dark,light}/` holds ten transparent WebP illustrations generated as matched pairs. `ServiceArt` in `src/App.tsx` layers the two lighting variants. `src/services.css` controls shadows, hover, focus, and object motion. The glass plates share one texture per theme with independent clipping paths.
-- `src/Ocean.tsx` contains the hero, SVG ribbons, bubbles and motion. The generated WebP assets in `public/` include a deep ocean and sunlit lagoon, separate portal scenes, full-size and distant jellyfish variants, and a transparent rock and coral formation. Bubbles are drawn with CSS.
-- `src/style.css` and `src/themes.css` define the shared layout, theme tokens, crossfades and responsive rules. The document head initializes the saved theme before React mounts. The toggle uses the View Transitions API where available, with CSS fades as a fallback. The dark theme is the default. Only the selected theme is stored locally. Reduced motion and devices reporting four or fewer hardware threads get simplified effects.
-- `src/Contact.tsx` validates fields locally. The simulated request does not transmit or persist entries. Replace `simulateSubmission` with an authorized endpoint, add server-side validation and update the demo notices when integrating a service.
+Press **Ctrl+C** in the terminal to stop the server. To restart it later, open a terminal in the same project folder and repeat step 4. Vite refreshes the browser automatically when you save code changes.
 
-GitHub Actions publishes the site on GitHub Pages after pushes to main. The workflow copies the app shell into each account route for direct visits and refreshes. No analytics or external contact service is configured.
+## Troubleshooting
 
+| What you see | What to do |
+| --- | --- |
+| `node` or `npm` is not recognized | Install Node.js 24 and reopen the terminal or VS Code. |
+| PowerShell blocks `npm.ps1` | Use Command Prompt, or run `npm.cmd ci` and `npm.cmd run dev -- --host 127.0.0.1 --port 5180`. |
+| npm cannot find `package.json` | Check the current folder with `dir` on Windows or `ls` on macOS/Linux. Open the folder containing the file. |
+| `vite` is not recognized | Run `npm ci` in the project folder and resolve any installation errors before starting the server. |
+| The browser cannot connect | Keep the server running and use the exact **Local** address from the terminal. |
 
+## Development and testing
 
-## Account previews
+The frontend uses React, TypeScript, React Router, Vite, Tailwind CSS, Framer Motion, Lucide, and SVG. The fonts and artwork are served locally.
 
-The landing page has a Log In link. You can also open [Log In](http://127.0.0.1:5180/login), [Sign Up](http://127.0.0.1:5180/signup) and [Forgot Password](http://127.0.0.1:5180/forgot-password) directly. A future static host must serve index.html for these routes.
+| Command | Purpose |
+| --- | --- |
+| `npm run lint` | Check the source with ESLint. |
+| `npm run build` | Type-check the project and create the production files in `dist/`. |
+| `npm run preview` | Serve the production build locally. Run the build first, then open the address printed by Vite. |
+| `npm test` | Run the Playwright browser tests using installed Google Chrome. The suite starts Vite if needed and refreshes the screenshots. |
 
-Use sample details. These are UI simulations only. No credentials are sent to the mock service or written to browser storage. Remember Me is a visual control and does not persist a session. Only the theme is saved. The password strength meter is a local estimate based on length and character variety.
+## Project guide
 
-- src/Identity.tsx shares the brand and theme toggle between routes.
-- src/auth/Auth.tsx contains the shared artwork, layout, accessible inputs, and route-specific forms.
-- src/auth/auth.css defines the glass, lighting, and responsive layouts.
-- src/auth/prototype.ts contains local validation and the simulated result for each action. A future provider requires its own secure integration.
-- tests/auth.spec.ts checks all three routes at seven widths in both themes and exercises account navigation, validation, theme persistence and feedback. Run npm test to regenerate desktop and mobile PNGs in screenshots/auth.
+- [Landing page](src/App.tsx) and [contact form](src/Contact.tsx) contain the service cards, project inquiry flow, and simulated submission.
+- [Routes](src/main.tsx) and [shared identity](src/Identity.tsx) connect the pages and share the brand and theme controls.
+- [Account screens](src/auth/Auth.tsx) use [local validation and simulation](src/auth/prototype.ts) and [auth styles](src/auth/auth.css).
+- [Ocean scene](src/Ocean.tsx), [theme styles](src/themes.css), [service animations](src/services.css), and [illustrations](public/assets/services/) define the underwater visuals. Reduced-motion preferences simplify the effects.
+- [Browser tests](tests/) cover responsive layouts, navigation, theme persistence, form validation, and card interactions.
 
+## Deployment
+
+[GitHub Actions](.github/workflows/pages.yml) builds and publishes the site to GitHub Pages after pushes to `main`. The workflow sets the project URL prefix and copies the application entry point into each account route so direct links and refreshes work. Local development does not publish changes.
