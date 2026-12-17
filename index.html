@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TechBuddy Labs — Digital Product Studio</title>
+    <meta
+      name="description"
+      content="Web development, design, software and AI automation for startups and growing businesses."
+    />
+    <link rel="icon" href="/mark.svg" />
+    <script>
+      let mode = "dark";
+      try {
+        if (localStorage.theme === "light") mode = "light";
+      } catch {}
+      document.documentElement.dataset.theme = mode;
+      const preload = document.createElement("link");
+      preload.rel = "preload";
+      preload.as = "image";
+      const jelly = mode === "light" ? "/sunfish" : "/jelly";
+      preload.href = "%BASE_URL%" + jelly.slice(1) + (matchMedia("(max-width: 740px)").matches ? "-mobile" : "") + ".webp";
+      preload.fetchPriority="high";
+      document.head.append(preload);
+    </script>
+    <style>
+      html {
+        background: #021d2c;
+      }
+      html[data-theme="light"] {
+        background: #eaf9fd;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+
+

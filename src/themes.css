@@ -1,0 +1,516 @@
+/* The scene layers share one layout box so switching keeps scroll and form state. */
+:root {
+  --fade: 0.65s;
+  --icon: #ff982e;
+  --edge: #42e1ff;
+}
+[data-theme="light"] {
+  --icon: #ed5800;
+  --edge: #fff;
+}
+.night,
+.day {
+  transition: opacity var(--fade) ease-in-out;
+}
+.day,
+[data-theme="light"] .night {
+  opacity: 0;
+}
+[data-theme="light"] .day {
+  opacity: 1;
+}
+.scene.night {
+  mix-blend-mode: screen;
+}
+.scene.day .far {
+  mix-blend-mode: normal;
+  opacity: 0.6;
+}
+.water.day {
+  background:
+    linear-gradient(105deg, #eafaff3b 36%, transparent 65%),
+    url(/lagoon.webp) center/100% 100%;
+  mask-image: linear-gradient(black 67%, transparent 97%);
+}
+.water.night {
+  mask-image:
+    linear-gradient(black 62%, transparent 95%),
+    linear-gradient(145deg, black 74%, transparent 86%);
+  mask-composite: intersect;
+}
+.headland,
+.shore {
+  position: absolute;
+  pointer-events: none;
+  bottom: 0;
+  z-index: -1;
+}
+.headland {
+  left: -4%;
+  width: 17%;
+  height: 43%;
+  scale: -1 1;
+  bottom: 5%;
+  mask-image: linear-gradient(black 68%, transparent 97%);
+}
+.shore {
+  width: min(24vw, 430px);
+}
+.west {
+  left: -3%;
+  scale: -1 1;
+}
+.east {
+  right: -3%;
+}
+.portal img {
+  position: absolute;
+  inset: 0;
+}
+.portal {
+  pointer-events: none;
+}
+.portal .bubbles {
+  overflow: hidden;
+}
+.bubbles i {
+  background:
+    radial-gradient(circle at 36% 15%, white, transparent 25%),
+    radial-gradient(circle at 56% 75%, transparent 45%, #00a6ff4a);
+  border-bottom: 1px solid #c0faffb5;
+}
+.bubbles i:nth-child(3n) {
+  width: 3px !important;
+  background: #a5efff;
+  filter: blur(0.5px);
+}
+.jelly {
+  animation:
+    float 9s infinite alternate ease-in-out,
+    breathe 6s ease-in-out infinite alternate;
+  transform-origin: 57% 25%;
+}
+@keyframes breathe {
+  to {
+    scale: 1.018 0.99;
+  }
+}
+.values svg,
+.benefits svg,
+.metrics svg {
+  color: var(--icon);
+}
+.theme:before {
+  box-shadow:
+    inset 0 0 10px #24c9f54a,
+    0 0 16px #24c9f522;
+  transition: background var(--fade);
+}
+.theme svg {
+  transition:
+    color 0.5s,
+    rotate 0.5s;
+  color: #e1ebf4;
+}
+.theme svg + svg {
+  color: #021d2c;
+}
+.theme[aria-pressed="true"]:before {
+  background: #bfe5f7b8;
+  border-color: #546d8c;
+}
+.theme[aria-pressed="true"] svg {
+  color: #ec6000;
+  rotate: 45deg;
+  fill: currentColor;
+}
+.theme[aria-pressed="true"] svg + svg {
+  color: #486686;
+  rotate: 0deg;
+}
+.theme[aria-pressed="true"]:after {
+  background: white;
+}
+.theme:after {
+  box-shadow: 0 0 12px #20b4dd44;
+}
+.portal:after {
+  background: radial-gradient(
+    ellipse 24% 38% at 67% 41%,
+    transparent 56%,
+    #ffc17944 87%,
+    transparent
+  );
+  mix-blend-mode: screen;
+}
+[data-theme="dark"] :is(.benefits, .metrics) svg {
+  color: #ffad37;
+  filter: drop-shadow(0 0 5px #ff821f9c);
+}
+[data-theme="dark"] #contact form {
+  background: linear-gradient(120deg, #22b9e636, #1c536987 54%, #f4c99b29);
+  border-color: #7fd8ed98;
+  box-shadow:
+    inset 0 1px 0 #ffffff33,
+    0 15px 34px #00122142;
+}
+#contact :is(input, textarea) {
+  border-radius: 12px;
+}
+#contact :is(input, textarea):focus {
+  box-shadow:
+    0 0 0 1px var(--accent),
+    0 0 14px #ff922e42;
+}
+header nav i {
+  box-shadow: 0 0 7px #ff922e52;
+  border-radius: 2px;
+}
+[data-theme="dark"] .scene:after {
+  background: radial-gradient(
+    ellipse 27% 24% at 57% 26%,
+    #ff702868,
+    transparent
+  );
+}
+[data-theme="dark"] .rays {
+  opacity: 0.85;
+  filter: blur(7px);
+}
+footer .social span:hover {
+  color: var(--accent);
+}
+.metrics strong {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-content: start;
+  gap: 8px;
+  text-align: left;
+  font-size: clamp(14px, 1.13vw, 18px);
+  color: var(--ink);
+  padding: 0 14px;
+  height: 100%;
+}
+.metrics {
+  align-items: stretch;
+}
+.metrics strong:first-child {
+  padding-left: 0;
+}
+.metrics strong:last-child {
+  padding-right: 0;
+}
+.metrics svg {
+  width: clamp(26px, 2.5vw, 40px);
+  height: auto;
+  stroke-width: 1.7;
+}
+.benefits svg {
+  transition:
+    scale 0.45s,
+    filter 0.45s;
+}
+.benefits h3:hover svg {
+  scale: 1.1;
+  filter: drop-shadow(0 0 10px #ff942e);
+}
+.wave stop {
+  transition: stop-color var(--fade);
+}
+.wave stop:nth-child(4) {
+  stop-color: var(--edge);
+}
+.wave path:first-of-type {
+  filter: drop-shadow(0 0 4px var(--edge));
+}
+.foam {
+  opacity: 0.52;
+  animation-duration: 16s;
+  animation-direction: alternate-reverse;
+  scale: 1 0.84;
+  translate: 0 7%;
+}
+.shoal,
+.pool {
+  width: 58%;
+  left: -15%;
+  height: 36%;
+  mask-image: linear-gradient(90deg, black 44%, transparent);
+}
+.shoal {
+  top: -4%;
+  animation-duration: 13s;
+}
+.pool {
+  top: 68%;
+  animation-duration: 15s;
+}
+.floor {
+  height: 135px;
+  top: auto;
+  bottom: -45px;
+  z-index: -2;
+}
+.surf {
+  opacity: 0.62;
+}
+.gold,
+.spark {
+  filter: drop-shadow(0 0 8px #ff922e66);
+}
+.crest stop:nth-child(4) {
+  stop-color: #ff9836;
+}
+.gold stop:nth-child(4),
+.spark stop:nth-child(4) {
+  stop-color: #ffae55;
+}
+[data-theme="light"] .wave stop:nth-child(odd) {
+  stop-color: #faffff;
+}
+[data-theme="light"] .wave stop:nth-child(even) {
+  stop-color: #24cbe8;
+}
+[data-theme="light"] .wave {
+  filter: drop-shadow(0 1px 6px #20b4d76b);
+}
+[data-theme="light"] .wave path:first-of-type {
+  stroke: white;
+}
+[data-theme="light"] .wave path:not(:first-of-type) {
+  stroke-width: 1.75;
+}
+[data-theme="light"] main {
+  background:
+    radial-gradient(ellipse 67% 19% at 100% 33%, #83e5f6, transparent),
+    radial-gradient(ellipse 75% 17% at 0% 38%, #c4f3fc, transparent),
+    linear-gradient(#eaf9fd, #e2f8fe 58%, #f8fcff);
+}
+[data-theme="light"] #home {
+  background: transparent;
+}
+.metrics strong {
+  grid-template-columns: 1fr;
+  text-align: center;
+  justify-items: center;
+  font-size: clamp(16px, 1.3vw, 20px);
+}
+
+.metrics svg {
+  width: 36px;
+}
+[data-theme="light"] #contact h2 i {
+  color: #cf4700;
+}
+[data-theme="light"] .label {
+  color: #ab3800;
+}
+[data-theme="light"] .card {
+  background: linear-gradient(140deg, #fff9, #d3f4ff8c 70%, #fffb);
+}
+[data-theme="light"] .wave.crest {
+  filter: drop-shadow(0 0 6px #fff);
+}
+@media (max-width: 1199px) {
+  .metrics strong {
+    font-size: clamp(12px, 1.55vw, 16px);
+  }
+  .metrics svg {
+    width: 26px;
+  }
+}
+@media (min-width: 1200px) {
+  .metrics {
+    height: clamp(94px, 7vw, 110px);
+  }
+}
+
+[data-theme="light"] #contact:before {
+  background:
+    radial-gradient(ellipse 55% 60% at 82% 52%, #69daed, transparent),
+    radial-gradient(ellipse at bottom, #cff7ff, transparent);
+}
+[data-theme="light"] em {
+  background-image: linear-gradient(#ff8123, #dd4500);
+  color: transparent;
+}
+[data-theme="light"] .card,
+[data-theme="light"] form {
+  border-color: #ffffffed;
+  background: linear-gradient(135deg, #ffffffc9, #e6f8ff7a 70%, #fff9);
+  box-shadow:
+    0 8px 30px #298ab527,
+    inset 0 -1px #50c8e8;
+}
+[data-theme="light"] .card span {
+  background: #b9effb;
+}
+[data-theme="light"] .btn:not(.outline-btn) {
+  background: linear-gradient(165deg, #ffb337, #ff7219 82%);
+}
+[data-theme="light"] .brand img {
+  filter: saturate(1.45) hue-rotate(-12deg);
+}
+[data-theme="light"] :is(input, textarea):not(:focus, [aria-invalid="true"]) {
+  border-color: #6a9bb4;
+  background: #ffffff91;
+}
+[data-theme="light"] .benefits svg {
+  filter: none;
+}
+#contact h2 i {
+  font-family: "Playfair Display", serif;
+}
+@media (min-width: 1200px) {
+  #home .wrap {
+    display: grid;
+  }
+  .scene {
+    width: 48%;
+    right: -2%;
+    translate: 0 -46%;
+  }
+  .actions {
+    margin: 20px 0 24px;
+  }
+  #services {
+    margin-top: -32px;
+  }
+  .intro h1 {
+    margin: 15px 0;
+  }
+  .scene .far {
+    left: -19%;
+  }
+  .headland {
+    left: -5%;
+  }
+  .cards {
+    margin-top: 20px;
+  }
+  #services h2 {
+    margin: 8px 0;
+  }
+  .benefits .grid {
+    margin-top: 24px;
+  }
+  #about {
+    padding-top: 3.5vw;
+    padding-bottom: 3.5vw;
+    min-height: min(25vw, 430px);
+  }
+  #contact {
+    padding-top: 6vw;
+  }
+  .card {
+    padding-top: 20px;
+    padding-bottom: 42px;
+  }
+}
+@media (max-width: 1199px) {
+  .metrics strong {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 0 5px;
+    font-size: clamp(12px, 1.55vw, 16px);
+  }
+}
+@media (max-width: 740px) {
+  #home .wrap {
+    display: grid;
+    grid-template-columns: 100%;
+  }
+  .scene {
+    grid-area: 2/1;
+    top: 0;
+    transform: none !important;
+  }
+  .tide {
+    transform: none !important;
+  }
+  .water.night {
+    background-image:
+      linear-gradient(#00162533, transparent), url(/ocean-mobile.webp);
+    mask-image: linear-gradient(black 65%, transparent 96%);
+    mask-composite: add;
+  }
+  .pool {
+    display: none;
+  }
+  .water.day {
+    background-size: cover;
+    background-position: 55% 50%;
+    background-image:
+      linear-gradient(#eafaffc9 36%, transparent 72%), url(/lagoon-mobile.webp);
+  }
+  .metrics strong {
+    font-size: clamp(12px, 3.55vw, 16px);
+  }
+  .headland {
+    width: 29%;
+    object-fit: cover;
+    object-position: right;
+    height: 19%;
+    bottom: 4%;
+  }
+  .wave,
+  .wave path:first-of-type,
+  [data-theme="light"] .wave {
+    filter: none;
+  }
+  .reef.night {
+    height: auto;
+    aspect-ratio: 2;
+    object-fit: contain;
+  }
+  .shore {
+    width: 43%;
+  }
+  .pool,
+  .shoal {
+    width: 95%;
+    height: 95px;
+  }
+  .pool {
+    top: 26vw;
+    translate: 0 18vw;
+  }
+  .foam,
+  .shoal {
+    display: none;
+  }
+  .metrics strong {
+    font-size: clamp(12px, 3.55vw, 16px);
+  }
+}
+@supports (view-transition-name: root) {
+  html:active-view-transition
+    :is(
+      body,
+      .night,
+      .day,
+      .wave stop,
+      .card,
+      form,
+      .theme:before,
+      .theme svg
+    ) {
+    transition: none;
+  }
+  .theme {
+    view-transition-name: theme-toggle;
+  }
+}
+/* Snapshot the visible viewport only. No remount or loss of form state. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.65s;
+  animation-timing-function: ease-in-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*) {
+    animation: none;
+  }
+}
