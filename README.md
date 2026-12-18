@@ -17,7 +17,7 @@ Explore the five services, then select a card to open the contact form with the 
 | Dark mode | Light mode |
 | :---: | :---: |
 | [![Landing page in dark mode](screenshots/dark-1440.png)](screenshots/dark-1440.png) | [![Landing page in light mode](screenshots/light-1440.png)](screenshots/light-1440.png) |
-| [Mobile preview · dark](screenshots/dark-390.png) | [Mobile preview · light](screenshots/light-390.png) |
+| [Preview · dark](screenshots/dark-390.png) | [Preview · light](screenshots/light-390.png) |
 
 ### [Login](https://vardhanpinisetti.github.io/techbuddy-labs/login/)
 
@@ -26,7 +26,7 @@ Select **Log In** in the main navigation. Try showing or hiding a sample passwor
 | Dark mode | Light mode |
 | :---: | :---: |
 | [![Login in dark mode](screenshots/auth/login-dark-1440.png)](screenshots/auth/login-dark-1440.png) | [![Login in light mode](screenshots/auth/login-light-1440.png)](screenshots/auth/login-light-1440.png) |
-| [Mobile preview · dark](screenshots/auth/login-dark-390.png) | [Mobile preview · light](screenshots/auth/login-light-390.png) |
+| [Preview · dark](screenshots/auth/login-dark-390.png) | [Preview · light](screenshots/auth/login-light-390.png) |
 
 ### [Sign Up](https://vardhanpinisetti.github.io/techbuddy-labs/signup/)
 
@@ -35,7 +35,7 @@ Enter a name, a sample email address, and a password of at least eight character
 | Dark mode | Light mode |
 | :---: | :---: |
 | [![Sign Up in dark mode](screenshots/auth/signup-dark-1440.png)](screenshots/auth/signup-dark-1440.png) | [![Sign Up in light mode](screenshots/auth/signup-light-1440.png)](screenshots/auth/signup-light-1440.png) |
-| [Mobile preview · dark](screenshots/auth/signup-dark-390.png) | [Mobile preview · light](screenshots/auth/signup-light-390.png) |
+| [Preview · dark](screenshots/auth/signup-dark-390.png) | [Preview · light](screenshots/auth/signup-light-390.png) |
 
 ### [Forgot Password](https://vardhanpinisetti.github.io/techbuddy-labs/forgot-password/)
 
@@ -44,7 +44,7 @@ Enter a sample email address and select **Send Reset Link** to preview the confi
 | Dark mode | Light mode |
 | :---: | :---: |
 | [![Forgot Password in dark mode](screenshots/auth/forgot-password-dark-1440.png)](screenshots/auth/forgot-password-dark-1440.png) | [![Forgot Password in light mode](screenshots/auth/forgot-password-light-1440.png)](screenshots/auth/forgot-password-light-1440.png) |
-| [Mobile preview · dark](screenshots/auth/forgot-password-dark-390.png) | [Mobile preview · light](screenshots/auth/forgot-password-light-390.png) |
+| [Preview · dark](screenshots/auth/forgot-password-dark-390.png) | [Preview · light](screenshots/auth/forgot-password-light-390.png) |
 
 ## Run locally
 
