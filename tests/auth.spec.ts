@@ -16,7 +16,10 @@ test("auth layouts in both themes", async ({ page }) => {
       await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
       await page.locator("h1").waitFor();
       await page.evaluate(() => document.fonts.ready);
-      for (const width of [1440, 390, 320, 375, 768, 1024, 1920]) {
+      for (const width of [
+        1440, 390, 320, 360, 375, 414, 480, 600, 768, 900, 960, 1024, 1100,
+        1200, 1280, 1920,
+      ]) {
         await page.setViewportSize({
           width,
           height:
@@ -131,4 +134,23 @@ test("account navigation, validation, feedback and theme persistence", async ({
   expect(await page.evaluate(() => Object.keys(localStorage))).toEqual([
     "theme",
   ]);
+});
+
+test("auth validation fits a short mobile viewport", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 320 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  for (const route of ["signup", "login", "forgot-password"]) {
+    await page.goto("/" + route);
+    await page.locator('input[name="email"]').fill("bad");
+    await page.locator(".auth-submit").click();
+    await expect(page.getByText("Enter a valid email address.")).toBeVisible();
+    await expect(page.locator("input[name=email]")).toHaveAccessibleName(
+      "Email Address",
+    );
+    await expect(page.locator("html")).toHaveJSProperty("scrollWidth", 320);
+    await page.locator(".auth-submit").scrollIntoViewIfNeeded();
+    await expect(page.locator(".auth-submit")).toBeInViewport();
+    await page.getByText("Back to Home").scrollIntoViewIfNeeded();
+    await expect(page.getByText("Back to Home")).toBeInViewport();
+  }
 });

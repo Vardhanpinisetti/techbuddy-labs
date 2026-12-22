@@ -1,0 +1,9 @@
+# Step 8A · Baseline before adding the API
+
+Feature branch feature/phase-2-technical-assessment, including uncommitted Steps 1–7. Reviewed the npm v3 lock, package scripts and seven Playwright specs (33 tests). Root npm audit reported zero known vulnerabilities at review. No penetration test or hosted header inspection was performed.
+
+- src/auth/Auth.tsx and prototype.ts check required fields, email, password length and confirmation in the browser. simulateRequest receives only a screen name. Remember Me has no session effect. There is no identity verification, authorization, server-side validation, session expiry or private API. These are prototype limitations. Do not enter real details.
+- src/Contact.tsx holds drafts in SiteLayout memory across public navigation. components/careers/ApplicationDialog.tsx checks length and HTTP(S) URLs locally and simulates completion. Contact has no comparable server limits. Neither workflow sends email or accepts real applications. Browser autofill is outside application storage.
+- hooks/useLearningProgress.ts checks saved identifiers against course data. Identity.tsx and index.html use theme preference. No credential writes to browser storage found. Browser-local progress is editable and unsuitable as authorization evidence.
+- src/main.tsx and components/layout use fixed routes and anchors. Services selects predefined entries. Reviewed JSX links, placeholder footer controls and text rendering showed no user-controlled redirect target or raw HTML sink. No evidence of an existing injection or secret leak was identified in this review.
+- .github/workflows/pages.yml publishes dist under /techbuddy-labs/. Static hosting cannot execute an Express API. The inline theme initializer needs an explicit CSP allowance in a connected build. The previous .gitignore covers .env and *.local but not SQLite data. Keep backend files, secrets and test artifacts out of both Git and Vite's served files.

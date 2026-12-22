@@ -1,0 +1,33 @@
+{
+  "name": "techbuddy-security-demo",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.14 <25"
+  },
+  "scripts": {
+    "init": "node src/init.ts",
+    "migrate": "node --env-file=.env src/manage.ts",
+    "seed": "node --env-file=.env src/manage.ts seed",
+    "dev": "node --env-file=.env src/index.ts",
+    "test": "node --test tests/api.ts",
+    "build": "tsc",
+    "start": "node --env-file=.env dist/src/index.js"
+  },
+  "dependencies": {
+    "@inquirer/password": "^7.0.1",
+    "argon2": "^0.45.3",
+    "csrf-sync": "^4.2.1",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "express-session": "^1.19.0",
+    "helmet": "^9.0.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/express-session": "^1.19.0",
+    "@types/node": "^24.19.5",
+    "typescript": "5.9"
+  }
+}

@@ -1,3 +1,4 @@
+import { Artwork } from "./Artwork";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { Zap, Layers, Headset, ArrowUpRight } from "lucide-react";
 
@@ -84,7 +85,7 @@ export function Hero({ lite }: { lite: boolean }) {
       <div className="water day" />
       <img
         srcSet={`${import.meta.env.BASE_URL}reef-mobile.webp 380w, ${import.meta.env.BASE_URL}reef.webp 800w`}
-        sizes="(max-width:740px) 240px, 1024px"
+        sizes="(max-width:740px) 30vw, 32vw"
         src={`${import.meta.env.BASE_URL}reef.webp`}
         className="headland"
         alt=""
@@ -128,44 +129,52 @@ export function Hero({ lite }: { lite: boolean }) {
           </motion.div>
         </div>
         <motion.div className="scene night" style={{ y }}>
-          <img
-            className="far"
-            src={`${import.meta.env.BASE_URL}jelly-small.webp`}
-            alt=""
-          />
-          <img
-            className="jelly"
-            srcSet={`${import.meta.env.BASE_URL}jelly-mobile.webp 740w, ${import.meta.env.BASE_URL}jelly.webp 1280w`}
-            sizes="(max-width:740px) 240px, 1024px"
-            src={`${import.meta.env.BASE_URL}jelly.webp`}
-            fetchPriority={
-              document.documentElement.dataset.theme === "light"
-                ? "low"
-                : "high"
-            }
-            alt="Translucent blue jellyfish with a luminous orange core and trailing tentacles"
-          />
-          <Bubbles />
+          <Artwork light={false}>
+            <img
+              className="far"
+              src={`${import.meta.env.BASE_URL}jelly-small.webp`}
+              alt=""
+            />
+            <picture>
+              <source
+                media="(max-width:740px)"
+                srcSet={import.meta.env.BASE_URL + "jelly-mobile.webp"}
+              />
+              <img
+                width="1254"
+                height="1254"
+                className="jelly"
+                src={`${import.meta.env.BASE_URL}jelly.webp`}
+                fetchPriority="high"
+                alt="Translucent blue jellyfish with a luminous orange core and trailing tentacles"
+              />
+            </picture>
+            <Bubbles />
+          </Artwork>
         </motion.div>
         <motion.div className="scene day" style={{ y }}>
-          <img
-            className="far"
-            src={`${import.meta.env.BASE_URL}sunfish-small.webp`}
-            alt=""
-          />
-          <img
-            className="jelly"
-            fetchPriority={
-              document.documentElement.dataset.theme === "light"
-                ? "high"
-                : "low"
-            }
-            srcSet={`${import.meta.env.BASE_URL}sunfish-mobile.webp 740w, ${import.meta.env.BASE_URL}sunfish.webp 1280w`}
-            sizes="(max-width:740px) 240px, 1024px"
-            src={`${import.meta.env.BASE_URL}sunfish.webp`}
-            alt=""
-          />
-          <Bubbles />
+          <Artwork light={true}>
+            <img
+              className="far"
+              src={`${import.meta.env.BASE_URL}sunfish-small.webp`}
+              alt=""
+            />
+            <picture>
+              <source
+                media="(max-width:740px)"
+                srcSet={import.meta.env.BASE_URL + "sunfish-mobile.webp"}
+              />
+              <img
+                width="1254"
+                height="1254"
+                className="jelly"
+                fetchPriority="high"
+                src={`${import.meta.env.BASE_URL}sunfish.webp`}
+                alt="Translucent jellyfish with a luminous orange core and trailing tentacles"
+              />
+            </picture>
+            <Bubbles />
+          </Artwork>
         </motion.div>
       </div>
       <motion.div className="tide" style={{ y: drift }}>

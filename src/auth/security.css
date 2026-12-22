@@ -1,0 +1,47 @@
+.security-demo {
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+.security-demo h2 {
+  font-size: 20px;
+  margin-top: 16px;
+}
+.security-demo h2 span,
+.security-demo strong {
+  font: 700 14px var(--head);
+  color: var(--accent);
+}
+.security-demo article {
+  text-align: left;
+  background: var(--glass);
+  border: 1px solid var(--rim);
+  border-radius: 16px;
+  padding: 16px;
+  margin: 12px 0;
+}
+.security-demo article h3 {
+  font-size: 18px;
+}
+.security-demo article p {
+  font-size: 15px;
+  margin: 6px 0;
+  color: var(--copy);
+}
+.security-demo label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.security-demo select {
+  background: var(--sea);
+  border: 1px solid var(--rim);
+  padding: 0 12px;
+  border-radius: 12px;
+  min-height: 44px;
+}
+.security-demo .btn {
+  margin-top: 14px;
+  width: 100%;
+}

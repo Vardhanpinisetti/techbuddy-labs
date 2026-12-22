@@ -13,7 +13,10 @@ test("responsive layouts", async ({ page }) => {
       await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
       await page.waitForTimeout(950);
     }
-    for (const width of [1440, 390, 320, 375, 768, 1024, 1280, 1920]) {
+    for (const width of [
+      1440, 390, 320, 360, 375, 414, 480, 600, 768, 900, 960, 1024, 1100, 1200,
+      1280, 1920,
+    ]) {
       await page.setViewportSize({ width, height: width > 1024 ? 900 : 844 });
       await page.locator("h1").waitFor();
       if (width <= 390)
@@ -27,6 +30,18 @@ test("responsive layouts", async ({ page }) => {
           ),
         ).toBeTruthy();
       await page.evaluate(() => document.fonts.ready);
+      const header = page.locator("header");
+      await expect(header.getByLabel("Toggle navigation")).toBeVisible({
+        visible: width <= 960,
+      });
+      const overlaps = await header.evaluate((el) => {
+        const boxes = [...el.querySelectorAll("a,button")]
+          .filter((item) => item.checkVisibility({ visibilityProperty: true }))
+          .map((item) => item.getBoundingClientRect())
+          .sort((a, b) => a.left - b.left);
+        return boxes.some((box, i) => i > 0 && box.left < boxes[i - 1].right);
+      });
+      expect.soft(overlaps, theme + width + " header").toBe(false);
       const cards = page.locator(".card");
       await expect(cards).toHaveCount(5);
       const layout = await cards.evaluateAll((els) =>
@@ -114,6 +129,10 @@ test("menu, theme, inquiry", async ({ page }) => {
   await page.screenshot({ path: "screenshots/light.png" });
   await page.getByLabel("Toggle navigation").click();
   await page.locator("header").getByText("Services", { exact: true }).click();
+  await expect(page).toHaveURL(/\/services$/);
+  await page.goBack();
+  await page.getByRole("link", { name: "Our Services" }).click();
+  await expect(page).toHaveURL(/#services$/);
   await page.getByRole("link", { name: /AI & Automation/ }).click();
   await expect(page.locator("#subject")).toHaveValue("AI & Automation");
   await page.getByText("Send Message").click();
@@ -243,4 +262,87 @@ test("touch does not latch the service glow", async ({ browser }) => {
     await card.evaluate((el) => getComputedStyle(el, "::before").opacity),
   ).toBe("0");
   await page.close();
+});
+
+test("mobile disclosure supports keyboard, outside clicks and resizing", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  const trigger = page.getByLabel("Toggle navigation");
+  const nav = page.locator("#navigation");
+  const links = nav.getByRole("link");
+  await expect(trigger).toHaveAttribute("aria-controls", "navigation");
+  for (const key of ["Enter", "Space"]) {
+    await trigger.press(key);
+    await expect(trigger).toHaveAttribute("aria-expanded", "true");
+    await expect(links.first()).toBeFocused();
+    await page.keyboard.press("Shift+Tab");
+    await expect(trigger).toBeFocused();
+    for (const name of [
+      "Home",
+      "About",
+      "Services",
+      "Academy",
+      "Careers",
+      "Contact",
+      "Log In",
+      "Get Started",
+    ]) {
+      await page.keyboard.press("Tab");
+      const link = nav.getByRole("link", { name, exact: true });
+      await expect(link).toBeFocused();
+      await expect(link).toHaveCSS("outline-style", "solid");
+    }
+    await page.keyboard.press("Escape");
+    await expect(trigger).toBeFocused();
+    await expect(trigger).toHaveAttribute("aria-expanded", "false");
+    await page.keyboard.press("Tab");
+    await expect(page.getByLabel("Light mode")).toBeFocused();
+    if (key === "Enter") await page.getByLabel("Light mode").press("Space");
+  }
+  await trigger.click();
+  await expect(nav).toBeVisible();
+  await page.mouse.click(5, 500);
+  await expect(nav).toBeHidden();
+  await trigger.click();
+  await page.setViewportSize({ width: 1024, height: 900 });
+  await expect(trigger).toHaveAttribute("aria-expanded", "false");
+  await expect(nav).toBeVisible();
+  await page.setViewportSize({ width: 320, height: 260 });
+  await expect(nav).toBeHidden();
+  await trigger.press("Space");
+  await expect(links.first()).toBeFocused();
+  for (let i = 0; i < 7; i++) await page.keyboard.press("Tab");
+  await expect(links.last()).toBeInViewport();
+  await nav.getByText("Services").click();
+  await expect(nav).toBeHidden();
+  await expect(page).toHaveURL(/\/services$/);
+});
+
+test("service selection clears only subject errors and stale confirmation", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  const send = page.getByRole("button", { name: "Send Message" });
+  const subject = page.locator("#subject");
+  await send.click();
+  await expect(page.getByRole("alert")).toHaveCount(4);
+  await page.locator("#name").fill("Demo");
+  await page.getByRole("link", { name: /Web Development/ }).click();
+  await expect(subject).toHaveValue("Web Development");
+  await expect(subject).toHaveAttribute("aria-invalid", "false");
+  await expect(page.locator("#subject-error")).toHaveCount(0);
+  await expect(page.getByRole("alert")).toHaveCount(2);
+  await page.getByLabel("Light mode").click();
+  await expect(page.locator("#name")).toHaveValue("Demo");
+  await page.locator("#message").fill("Project inquiry");
+  await page.locator("#email").fill("demo@example.com");
+  await send.click();
+  await expect(page.getByRole("status")).toContainText("Demo complete");
+  await page.getByRole("link", { name: /Digital Solutions/ }).click();
+  await expect(subject).toHaveValue("Digital Solutions");
+  await expect(page.getByRole("status")).toContainText("Demo only");
+  await expect(page.locator("#message")).toHaveValue("Project inquiry");
 });
