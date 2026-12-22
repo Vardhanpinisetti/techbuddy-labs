@@ -1,4 +1,6 @@
-import { useState, type FormEvent } from "react";
+import { Artwork } from "./Artwork";
+import { useOutletContext } from "react-router";
+import { useImperativeHandle, useState, type FormEvent, type Ref } from "react";
 import {
   ArrowUpRight,
   User,
@@ -20,16 +22,26 @@ async function simulateSubmission(_data: FormData) {
   await new Promise((resolve) => setTimeout(resolve, 900));
   return "Demo complete. Your entries passed validation. No email was sent.";
 }
-export default function Contact({
-  subject,
-  choose,
-}: {
-  subject: string;
-  choose: (value: string) => void;
-}) {
+export type Inquiry = { selectService: (name: string) => void };
+export default function Contact({ ref }: { ref: Ref<Inquiry> }) {
+  const [draft, updateDraft] =
+    useOutletContext<
+      [Record<string, string>, (data: Record<string, string>) => void]
+    >();
+  const [subject, choose] = useState("");
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState(false),
     [status, setStatus] = useState("");
+  function clearFeedback(key: string) {
+    setErrors((current) => ({ ...current, [key]: "", form: "" }));
+    setStatus("");
+  }
+  useImperativeHandle(ref, () => ({
+    selectService(name) {
+      choose(name);
+      clearFeedback("subject");
+    },
+  }));
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (busy) return;
@@ -60,30 +72,36 @@ export default function Contact({
   }
   return (
     <section id="contact" data-page="Contact">
-      <img
-        className="reef night"
-        loading="lazy"
-        alt=""
-        srcSet={`${import.meta.env.BASE_URL}ocean-mobile.webp 1000w, ${import.meta.env.BASE_URL}ocean.webp 1774w`}
-        sizes="(max-width:740px) 360px, 1024px"
-        src={`${import.meta.env.BASE_URL}ocean.webp`}
-      />
-      <img
-        className="day shore west"
-        srcSet={`${import.meta.env.BASE_URL}reef-mobile.webp 380w, ${import.meta.env.BASE_URL}reef.webp 800w`}
-        sizes="(max-width:740px) 360px, 1024px"
-        src={`${import.meta.env.BASE_URL}reef.webp`}
-        alt=""
-        loading="lazy"
-      />
-      <img
-        className="day shore east"
-        srcSet={`${import.meta.env.BASE_URL}reef-mobile.webp 380w, ${import.meta.env.BASE_URL}reef.webp 800w`}
-        sizes="(max-width:740px) 360px, 1024px"
-        src={`${import.meta.env.BASE_URL}reef.webp`}
-        alt=""
-        loading="lazy"
-      />
+      <Artwork light={false}>
+        <img
+          className="reef night"
+          loading="lazy"
+          alt=""
+          srcSet={`${import.meta.env.BASE_URL}ocean-mobile.webp 1000w, ${import.meta.env.BASE_URL}ocean.webp 1774w`}
+          sizes="(max-width:740px) 360px, 1024px"
+          src={`${import.meta.env.BASE_URL}ocean.webp`}
+        />
+      </Artwork>
+      <Artwork light={true}>
+        <img
+          className="day shore west"
+          srcSet={`${import.meta.env.BASE_URL}reef-mobile.webp 380w, ${import.meta.env.BASE_URL}reef.webp 800w`}
+          sizes="(max-width:740px) 360px, 1024px"
+          src={`${import.meta.env.BASE_URL}reef.webp`}
+          alt=""
+          loading="lazy"
+        />
+      </Artwork>
+      <Artwork light={true}>
+        <img
+          className="day shore east"
+          srcSet={`${import.meta.env.BASE_URL}reef-mobile.webp 380w, ${import.meta.env.BASE_URL}reef.webp 800w`}
+          sizes="(max-width:740px) 360px, 1024px"
+          src={`${import.meta.env.BASE_URL}reef.webp`}
+          alt=""
+          loading="lazy"
+        />
+      </Artwork>
       <Wave variant="surf" />
       <Wave variant="floor" />
       <div className="wrap relative grid items-center">
@@ -118,9 +136,13 @@ export default function Contact({
               readOnly: busy,
               "aria-invalid": !!errors[key],
               "aria-describedby": errors[key] ? key + "-error" : undefined,
-              onInput: () => {
-                setErrors({ ...errors, [key]: "", form: "" });
-                setStatus("");
+              ...(key === "subject" ? {} : { defaultValue: draft[key] ?? "" }),
+              onInput: (
+                e: FormEvent<HTMLInputElement | HTMLTextAreaElement>,
+              ) => {
+                clearFeedback(key);
+                if (key !== "subject")
+                  updateDraft({ ...draft, [key]: e.currentTarget.value });
               },
             };
             return (

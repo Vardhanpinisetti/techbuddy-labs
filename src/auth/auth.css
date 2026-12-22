@@ -1,8 +1,3 @@
-@media (min-width: 741px) {
-  header nav {
-    gap: clamp(20px, 3vw, 54px);
-  }
-}
 .auth {
   --glass-edge: #7de7ffcc;
   --auth-link: #ffab4e;

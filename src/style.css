@@ -1,4 +1,12 @@
 @import "tailwindcss";
+@source not "../docs";
+@source not "../node_modules";
+@source not "../server/node_modules";
+@source not "../server/dist";
+@source not "../dist";
+@source not "../connected-dist";
+@source not "../package-lock.json";
+@source not "../server/package-lock.json";
 :root {
   --sea: #021d2c;
   --deep: #011522;
@@ -762,9 +770,7 @@ dialog::backdrop {
   .foot {
     flex-wrap: wrap;
   }
-  .foot small {
-    display: none;
-  }
+
   .foot nav {
     margin: auto;
   }
@@ -773,9 +779,55 @@ dialog::backdrop {
   :root {
     --pad: 32px;
   }
-  header nav {
-    gap: 22px;
+  header > .wrap {
+    height: 72px;
   }
+  .brand {
+    font-size: 18px;
+  }
+  .brand img {
+    width: 34px;
+  }
+  .mobile {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    order: 1;
+    margin-left: 10px;
+  }
+  header .gap-6 {
+    margin-left: auto;
+  }
+  header .brand,
+  header nav a {
+    min-height: 44px;
+    min-width: 44px;
+    text-align: center;
+  }
+  header .brand {
+    text-align: left;
+  }
+  header nav {
+    position: absolute;
+    inset: 100% 0 auto;
+    max-height: calc(100dvh - 72px);
+    overflow-y: auto;
+    background: var(--header);
+    padding: 8px 24px 24px;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-12px);
+    transition: opacity 0.28s, transform 0.28s;
+  }
+  header nav.expanded {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+  }
+
   .start {
     display: none;
   }
@@ -842,41 +894,6 @@ dialog::backdrop {
   :root {
     --pad: 20px;
     scroll-padding-top: 76px;
-  }
-  header > .wrap {
-    height: 72px;
-  }
-  .brand {
-    font-size: 18px;
-  }
-  .brand img {
-    width: 34px;
-  }
-  .mobile {
-    display: grid;
-    place-items: center;
-    width: 44px;
-  }
-  header .gap-6 {
-    gap: 10px;
-  }
-  header nav {
-    position: absolute;
-    inset: 100% 0 auto;
-    background: var(--header);
-    padding: 8px 24px 24px;
-    flex-direction: column;
-    align-items: center;
-    gap: 6px;
-    visibility: hidden;
-    opacity: 0;
-    transform: translateY(-12px);
-    transition: 0.28s;
-  }
-  header nav.expanded {
-    visibility: visible;
-    opacity: 1;
-    transform: none;
   }
   #home {
     padding: 104px 0 0;

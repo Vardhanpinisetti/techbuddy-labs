@@ -1,0 +1,468 @@
+.careers {
+  --cr-gap: clamp(14px, 1.5vw, 24px);
+  --cr-pad: clamp(18px, 1.8vw, 30px);
+  --cr-blue: #70e2ff;
+  --cr-wash: #53daff14;
+}
+[data-theme="light"] .careers {
+  --cr-blue: #006184;
+  --cr-wash: #00afdf12;
+}
+.careers .sv-actions .btn {
+  padding-inline: clamp(16px, 1.8vw, 32px);
+}
+.cr-values {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--cr-gap);
+  margin-top: 20px;
+}
+.cr-values .sv-panel,
+.cr-job,
+.cr-detail {
+  padding: var(--cr-pad);
+  transition:
+    box-shadow 0.32s,
+    border-color 0.32s;
+}
+.cr-values svg,
+.cr-detail li svg {
+  color: var(--icon);
+  filter: drop-shadow(0 0 8px #ff901d42);
+}
+.cr-values h3 {
+  margin: 16px 0 8px;
+  font-size: clamp(19px, 1.47vw, 23px);
+}
+.cr-values p,
+.cr-job p,
+.cr-detail {
+  font-size: clamp(15px, 1.12vw, 17px);
+}
+@media (hover: hover) and (pointer: fine) {
+  .cr-values .sv-panel:hover,
+  .cr-job:hover {
+    border-color: var(--icon);
+    box-shadow:
+      0 0 20px #ff842738,
+      inset 0 1px 16px #ff8e2417;
+  }
+  .cr-job:hover button svg {
+    transform: translateX(4px);
+  }
+}
+.cr-job button svg {
+  transition: transform 0.3s;
+}
+.cr-notice,
+.cr-count button,
+.cr-job button {
+  color: var(--accent);
+  font-weight: 700;
+}
+.cr-toolbar,
+.cr-filters,
+.cr-row,
+.cr-meta,
+.cr-skills,
+.cr-top,
+.cr-job button,
+.cr-detail li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.cr-toolbar,
+.cr-filters,
+.cr-row,
+.cr-skills {
+  flex-wrap: wrap;
+}
+.cr-toolbar {
+  margin-top: 22px;
+  gap: 14px;
+}
+.cr-search {
+  position: relative;
+  flex: 1 1 310px;
+  min-width: 0;
+}
+.cr-search input[type="search"] {
+  padding-inline: 42px;
+  border-radius: 24px;
+  height: 48px;
+}
+.cr-search input::-webkit-search-cancel-button {
+  display: none;
+}
+.cr-search > svg,
+.cr-search button {
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+}
+.cr-search > svg {
+  left: 15px;
+  pointer-events: none;
+}
+.cr-search button {
+  right: 2px;
+  width: 44px;
+  display: grid;
+  place-items: center;
+}
+.cr-filters {
+  gap: 7px;
+}
+.cr-filters button,
+.careers select,
+.cr-skills span,
+.cr-badge {
+  background: var(--cr-wash);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: 9px 15px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.cr-filters button[aria-pressed="true"] {
+  background: linear-gradient(160deg, #ffbd36, #ff7926);
+  color: #171003;
+  border-color: transparent;
+}
+.careers select {
+  height: 46px;
+  cursor: pointer;
+  color: var(--ink);
+  background-color: var(--lit);
+}
+.careers option {
+  background: var(--sea);
+}
+.cr-row,
+.cr-top {
+  justify-content: space-between;
+}
+.cr-count {
+  min-height: 52px;
+  font-size: 15px;
+  color: var(--copy);
+}
+.cr-grid {
+  display: grid;
+  grid-template-columns: 0.93fr 1.07fr;
+  gap: var(--cr-gap);
+  align-items: start;
+}
+.cr-list {
+  display: grid;
+  gap: 14px;
+}
+.cr-job {
+  position: relative;
+  padding-bottom: 10px;
+}
+.cr-job:has([aria-current="true"]) {
+  border-left: 3px solid var(--icon);
+  padding-left: calc(var(--cr-pad) - 2px);
+}
+.cr-badge {
+  font-size: 13px;
+  color: var(--cr-blue);
+  padding: 4px 11px;
+  white-space: nowrap;
+  letter-spacing: 0.02em;
+}
+.cr-meta {
+  font-size: 14px;
+  font-weight: 550;
+  margin: 9px 0 12px;
+  color: var(--cr-blue);
+}
+.cr-meta svg,
+.cr-detail li svg {
+  flex-shrink: 0;
+}
+.cr-job button {
+  font-size: 15px;
+  margin-top: 4px;
+}
+.cr-job button:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+}
+.cr-detail {
+  position: sticky;
+  top: 116px;
+  scroll-margin-top: 18px;
+  background:
+    radial-gradient(ellipse at 95% 0, #2fd1ff20, transparent 50%), var(--panel);
+}
+.cr-detail h3 {
+  font-size: clamp(24px, 2vw, 32px);
+}
+.cr-detail h4 {
+  font: 800 18px/1.25 var(--head);
+  margin: 22px 0 10px;
+}
+.cr-detail li {
+  align-items: flex-start;
+  margin: 7px 0;
+  color: var(--copy);
+}
+.cr-detail li svg {
+  margin-top: 3px;
+}
+.cr-skills {
+  gap: 7px;
+}
+.cr-skills span {
+  padding: 5px 12px;
+  font-size: 14px;
+}
+.cr-detail > .btn {
+  margin: 26px 0 10px;
+}
+.cr-note {
+  font-size: 14px;
+}
+.cr-empty,
+.cr-success {
+  text-align: center;
+  padding: 36px 12px;
+}
+.cr-empty p {
+  margin-top: 12px;
+}
+.cr-fade {
+  animation: cr-in 0.28s ease-out;
+}
+@keyframes cr-in {
+  from {
+    opacity: 0.45;
+    transform: translateY(4px);
+  }
+}
+html:has(.cr-modal[open]) {
+  overflow: hidden;
+}
+.cr-modal {
+  width: min(612px, 94vw);
+  max-width: none;
+  max-height: 90dvh;
+  overscroll-behavior: contain;
+  scroll-padding: 76px 0 20px;
+  padding: 0 var(--cr-pad) var(--cr-pad);
+  color: var(--ink);
+  background: linear-gradient(
+    var(--lit),
+    color-mix(in srgb, var(--sea) 87%, transparent)
+  );
+  border-color: var(--line);
+  backdrop-filter: blur(25px);
+  box-shadow:
+    0 22px 75px #00152550,
+    inset 0 1px #a4efff66;
+  opacity: 0;
+  transition:
+    opacity 0.2s,
+    display 0.2s allow-discrete,
+    overlay 0.2s allow-discrete;
+}
+.cr-modal[open] {
+  opacity: 1;
+}
+@starting-style {
+  .cr-modal[open] {
+    opacity: 0;
+  }
+}
+.cr-modal::backdrop {
+  background: #001426a6;
+  backdrop-filter: blur(6px);
+}
+.cr-top {
+  position: sticky;
+  top: 0;
+  background: var(--lit);
+  padding: 10px 0;
+  z-index: 1;
+}
+.cr-top button {
+  width: 44px;
+  border-radius: 50%;
+  background: var(--cr-wash);
+  display: grid;
+  place-items: center;
+}
+.careers .cr-modal h2 {
+  font-size: clamp(24px, 2.3vw, 32px);
+}
+.cr-modal p {
+  font-size: 15px;
+  margin: 10px 0 18px;
+}
+.careers .cr-modal form {
+  display: block;
+  padding: 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+.cr-modal fieldset {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  min-width: 0;
+}
+.cr-modal label {
+  font-size: 14px;
+  font-weight: 650;
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.cr-modal :is(input:not([type="checkbox"]), select, textarea) {
+  width: 100%;
+  min-width: 0;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 16px;
+  font-weight: 450;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+.cr-modal :read-only[readonly] {
+  font-size: 14px;
+  color: var(--copy);
+}
+.cr-modal :is(input, textarea)::placeholder,
+.cr-search input::placeholder {
+  opacity: 0.8;
+}
+.cr-modal small {
+  color: var(--accent);
+  font-size: 13px;
+}
+.cr-modal label.cr-resume {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+}
+.cr-resume input {
+  width: 19px;
+  min-height: 19px;
+  flex-shrink: 0;
+  padding: 0;
+  accent-color: var(--icon);
+}
+.cr-wide {
+  grid-column: 1/-1;
+}
+.cr-success svg {
+  margin: 0 auto 18px;
+  color: var(--cr-blue);
+}
+.cr-success strong {
+  font-size: 23px;
+}
+@media (max-width: 1199px) {
+  .cr-values {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .cr-filters {
+    order: 1;
+    flex-basis: 100%;
+  }
+}
+@media (max-width: 1024px) {
+  .cr-grid {
+    grid-template-columns: 100%;
+  }
+  .cr-detail {
+    position: relative;
+    top: auto;
+  }
+  .careers .sv-actions {
+    gap: 10px;
+  }
+  .careers .sv-actions .btn {
+    padding-inline: 12px;
+    flex: auto;
+  }
+}
+@media (max-width: 740px) {
+  .careers .sv-process {
+    gap: 22px;
+  }
+  .careers .sv-process li + li:before {
+    display: block;
+    width: 2px;
+    height: 22px;
+    top: -23px;
+    left: 32px;
+  }
+  .cr-toolbar {
+    gap: 10px;
+  }
+  .cr-filters button {
+    padding: 8px 12px;
+    font-size: 14px;
+  }
+  .cr-row h3 {
+    font-size: 21px;
+  }
+  .cr-detail > .btn,
+  .cr-toolbar select {
+    width: 100%;
+  }
+  .cr-detail > .btn,
+  .cr-modal .btn {
+    padding: 10px;
+  }
+}
+@media (max-width: 560px) {
+  .cr-values,
+  .cr-modal fieldset {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cr-values .sv-panel {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 7px 15px;
+  }
+  .cr-values svg {
+    grid-row: span 2;
+  }
+  .cr-values h3 {
+    margin: 0;
+  }
+  .cr-filters {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .cr-search input[type="search"] {
+    padding-inline: 35px;
+    font-size: 13px;
+  }
+  .cr-search > svg {
+    left: 10px;
+  }
+  .cr-filters button {
+    padding: 7px 3px;
+  }
+  .careers .sv-actions .btn {
+    width: 100%;
+  }
+  .cr-modal {
+    max-height: 94dvh;
+  }
+}
+.lite .cr-fade {
+  animation: none;
+}

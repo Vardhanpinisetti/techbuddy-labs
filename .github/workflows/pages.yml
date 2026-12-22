@@ -23,11 +23,7 @@ jobs:
       - run: npm run lint
       - run: npm run build -- --base=/techbuddy-labs/
       - name: Provide direct entry points for React Router
-        run: |
-          for route in login signup forgot-password; do
-            mkdir -p "dist/$route"
-            cp dist/index.html "dist/$route/index.html"
-          done
+        run: node scripts/pages.mjs
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

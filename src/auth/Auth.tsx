@@ -1,5 +1,8 @@
+import "./auth.css";
+import { Artwork } from "../Artwork";
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { Link, useLocation, useOutlet } from "react-router";
+import { Link, useLocation, useOutlet, useNavigate } from "react-router";
+import { request, ApiError } from "./api";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   ArrowLeft,
@@ -66,24 +69,28 @@ function AuthBackground() {
       {["night", "day"].map((theme) => {
         const image = theme === "night" ? "jelly" : "sunfish";
         return (
-          <div key={theme} className={"swimmers " + theme}>
-            <picture>
-              <source
-                media="(max-width:740px)"
-                srcSet={import.meta.env.BASE_URL + image + "-mobile.webp"}
-              />
+          <Artwork key={theme} light={theme === "day"}>
+            <div className={"swimmers " + theme}>
+              <picture>
+                <source
+                  media="(max-width:740px)"
+                  srcSet={import.meta.env.BASE_URL + image + "-mobile.webp"}
+                />
+                <img
+                  width="1254"
+                  height="1254"
+                  className="jelly"
+                  src={import.meta.env.BASE_URL + image + ".webp"}
+                  alt=""
+                />
+              </picture>
               <img
-                className="jelly"
-                src={import.meta.env.BASE_URL + image + ".webp"}
+                className="far"
+                src={import.meta.env.BASE_URL + image + "-small.webp"}
                 alt=""
               />
-            </picture>
-            <img
-              className="far"
-              src={import.meta.env.BASE_URL + image + "-small.webp"}
-              alt=""
-            />
-          </div>
+            </div>
+          </Artwork>
         );
       })}
       <Bubbles />
@@ -92,12 +99,26 @@ function AuthBackground() {
       <Wave variant="seabed" />
       <img
         className="reef-left"
-        src={`${import.meta.env.BASE_URL}reef.webp`}
+        srcSet={
+          import.meta.env.BASE_URL +
+          "reef-mobile.webp 380w, " +
+          import.meta.env.BASE_URL +
+          "reef.webp 800w"
+        }
+        sizes="(max-width:740px) 38vw, 42vw"
+        src={import.meta.env.BASE_URL + "reef.webp"}
         alt=""
       />
       <img
         className="reef-right"
-        src={`${import.meta.env.BASE_URL}reef.webp`}
+        srcSet={
+          import.meta.env.BASE_URL +
+          "reef-mobile.webp 380w, " +
+          import.meta.env.BASE_URL +
+          "reef.webp 800w"
+        }
+        sizes="(max-width:740px) 38vw, 42vw"
+        src={import.meta.env.BASE_URL + "reef.webp"}
         alt=""
       />
     </div>
@@ -273,6 +294,7 @@ function AuthInput({
         {secret && (
           <button
             type="button"
+            aria-controls={id}
             aria-label={
               (visible ? "Hide " : "Show ") + labels[field].toLowerCase()
             }
@@ -292,6 +314,9 @@ function AuthInput({
   );
 }
 export function AuthPage({ mode }: { mode: Mode }) {
+  const navigate = useNavigate();
+  const location = useLocation();
+  const connected = import.meta.env.MODE === "connected" && mode === "login";
   const config = pages[mode],
     login = mode === "login",
     reset = mode === "forgot-password";
@@ -308,7 +333,8 @@ export function AuthPage({ mode }: { mode: Mode }) {
     e.preventDefault();
     if (busy) return;
     const form = e.currentTarget;
-    const errors = validate(mode, new FormData(form));
+    const data = new FormData(form);
+    const errors = validate(mode, data);
     setIssues(errors);
     const first = Object.keys(errors)[0];
     if (first) {
@@ -317,9 +343,24 @@ export function AuthPage({ mode }: { mode: Mode }) {
     }
     setBusy(true);
     try {
-      setFeedback(await simulateRequest(mode));
-    } catch {
-      setIssues({ form: "The simulation couldn’t finish. Please try again." });
+      if (connected) {
+        await request("/auth/login", "POST", {
+          email: data.get("email"),
+          password: data.get("password"),
+        });
+        form.reset();
+        if (form.isConnected) navigate("/security-demo", { replace: true });
+      } else setFeedback(await simulateRequest(mode));
+    } catch (error) {
+      setIssues({
+        form: connected
+          ? error instanceof ApiError && error.status === 401
+            ? "Invalid email or password."
+            : error instanceof ApiError && error.status === 429
+              ? "Too many attempts. Please wait and try again."
+              : "Sign-in unavailable. Check the demo server and try again."
+          : "The simulation couldn’t finish. Please try again.",
+      });
     } finally {
       setBusy(false);
     }
@@ -332,7 +373,13 @@ export function AuthPage({ mode }: { mode: Mode }) {
       </h1>
       {!feedback ? (
         <>
-          <p>{config.text}</p>
+          <p>
+            {connected
+              ? location.state?.signedOut
+                ? "Signed out of the security demo."
+                : "Connected security demo · Seeded accounts only."
+              : config.text}
+          </p>
           <form
             className="auth-form"
             method="post"
@@ -359,11 +406,15 @@ export function AuthPage({ mode }: { mode: Mode }) {
               ))}
               {login && (
                 <div className="auth-options">
-                  <label>
-                    <input type="checkbox" name="remember" />
-                    <Check size={15} />
-                    Remember Me
-                  </label>
+                  {connected ? (
+                    <span>Limited session</span>
+                  ) : (
+                    <label>
+                      <input type="checkbox" name="remember" />
+                      <Check size={15} />
+                      Remember Me
+                    </label>
+                  )}
                   <Link to="/forgot-password">Forgot Password?</Link>
                 </div>
               )}
@@ -371,7 +422,7 @@ export function AuthPage({ mode }: { mode: Mode }) {
                 {busy ? (
                   <>
                     <LoaderCircle className="animate-spin" />
-                    Simulating…
+                    {connected ? "Signing in…" : "Simulating…"}
                   </>
                 ) : (
                   <>
@@ -420,10 +471,16 @@ export function AuthPage({ mode }: { mode: Mode }) {
       </div>
       {!feedback && (
         <small className="auth-note">
-          Demo only ·{" "}
-          {reset
-            ? "No email will be sent."
-            : "Use sample details. No credentials are saved."}
+          {connected ? (
+            "Remember Me is disabled. Sessions expire automatically."
+          ) : (
+            <>
+              Simulation ·{" "}
+              {reset
+                ? "No email will be sent."
+                : "Use sample details. No credentials are saved."}
+            </>
+          )}
         </small>
       )}
     </div>

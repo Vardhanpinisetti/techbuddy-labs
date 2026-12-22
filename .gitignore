@@ -11,3 +11,11 @@ playwright-report
 *.pem
 *.key
 *.local
+*.sqlite*
+*.db
+*.db-*
+server/data/
+server/credentials*
+server/coverage/
+connected-dist/
+blob-report/

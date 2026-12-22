@@ -1,17 +1,10 @@
 import { useEffect, useState } from "react";
 import { flushSync } from "react-dom";
-import { Sun, Moon } from "lucide-react";
-import { Link, useLocation } from "react-router";
+import { Sun, Moon, Pause, Play } from "lucide-react";
+import { Link } from "react-router";
 export function Brand() {
-  const home = useLocation().pathname === "/";
   return (
-    <Link
-      to={home ? "/#home" : "/"}
-      onClick={() => {
-        if (home) document.getElementById("home")?.scrollIntoView();
-      }}
-      className="brand flex items-center gap-2"
-    >
+    <Link to="/" className="brand flex items-center gap-2">
       <img
         src={`${import.meta.env.BASE_URL}mark.svg`}
         width="45"
@@ -29,10 +22,19 @@ export function ThemeToggle() {
   const [light, theme] = useState(
     document.documentElement.dataset.theme === "light",
   );
+  const [paused, setPaused] = useState(
+    document.documentElement.classList.contains("paused"),
+  );
   function switchTheme() {
     const update = () => {
       document.documentElement.dataset.theme = light ? "dark" : "light";
-      flushSync(() => theme(!light));
+      flushSync(() => {
+        if (!document.documentElement.hasAttribute("data-paired")) {
+          document.documentElement.setAttribute("data-paired", "");
+          window.dispatchEvent(new Event("artwork-ready"));
+        }
+        theme(!light);
+      });
     };
     if (
       document.startViewTransition &&
@@ -62,14 +64,28 @@ export function ThemeToggle() {
   }, [light]);
 
   return (
-    <button
-      className="theme"
-      aria-label="Light mode"
-      aria-pressed={light}
-      onClick={switchTheme}
-    >
-      <Sun />
-      <Moon />
-    </button>
+    <div className="display-controls">
+      <button
+        className="theme"
+        aria-label="Light mode"
+        aria-pressed={light}
+        onClick={switchTheme}
+      >
+        <Sun />
+        <Moon />
+      </button>
+      <button
+        className="pause-motion"
+        type="button"
+        aria-pressed={paused}
+        aria-label="Pause decorative motion"
+        title={paused ? "Resume motion" : "Pause motion"}
+        onClick={() => {
+          setPaused(document.documentElement.classList.toggle("paused"));
+        }}
+      >
+        {paused ? <Play size={16} /> : <Pause size={16} />}
+      </button>
+    </div>
   );
 }
