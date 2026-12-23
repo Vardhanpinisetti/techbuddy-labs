@@ -98,7 +98,7 @@ export default function JellyAssistant({
       if (handled) return;
       if (
         document.hidden ||
-        document.querySelector("dialog[open],header .expanded") ||
+        document.querySelector(".tbl-intro,dialog[open],header .expanded") ||
         !dock.current?.offsetWidth
       ) {
         timer = window.setTimeout(greet, 750);
