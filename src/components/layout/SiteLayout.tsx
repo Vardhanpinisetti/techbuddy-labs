@@ -1,4 +1,6 @@
-import { Suspense, useState, useEffect } from "react";
+import { information } from "../../data/information";
+import { Suspense, useState, useEffect, useRef } from "react";
+import JellyAssistant from "../chatbot/JellyAssistant";
 import { Outlet, useLocation } from "react-router";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
@@ -25,7 +27,8 @@ function PublicContent() {
   useEffect(() => {
     const path = location.pathname.replace(/\/$/, "") || "/";
     const name =
-      links.find(([, to]) => to === path)?.[0] ?? "404 — Lost at Sea";
+      [...links, ...information].find(([, to]) => to === path)?.[0] ??
+      "404 — Lost at Sea";
     document.title =
       path === "/"
         ? "TechBuddy Labs — Digital Product Studio"
@@ -47,7 +50,17 @@ function PublicContent() {
     else if (location.key !== "default")
       window.scrollTo({ top: 0, behavior: "instant" });
   }, [location]);
-  return <Outlet context={draft} />;
+  const brief = useRef("");
+  return (
+    <>
+      <Outlet context={[...draft, brief]} />
+      <JellyAssistant
+        onBrief={(value) => {
+          brief.current = value;
+        }}
+      />
+    </>
+  );
 }
 
 export default function SiteLayout() {

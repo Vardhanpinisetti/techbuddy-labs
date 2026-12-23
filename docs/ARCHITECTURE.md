@@ -31,6 +31,8 @@ flowchart TB
   SiteLayout --> Footer
   PublicContent --> Home[Home and contact]
   PublicContent --> Pages[About / Services / Academy / Careers]
+  PublicContent --> Information[Help and policy guides]
+  PublicContent --> Dock[Lumi and WhatsApp portal]
   PublicContent --> NotFound
   AuthLayout --> AuthPage[Login / Signup / Forgot password]
   AuthLayout -->|Connected only| SecurityDemo
@@ -39,6 +41,8 @@ flowchart TB
 [main.tsx](../src/main.tsx) sets the router basename from Vite. Home loads eagerly. Suspense covers lazy pages and account screens. [SiteLayout](../src/components/layout/SiteLayout.tsx) keeps the inquiry draft in outlet context while navigating public pages. It updates titles, focuses headings or section targets after navigation and observes offscreen sections to limit motion. Shared [ocean sections](../src/components/OceanSections.tsx) and [identity controls](../src/Identity.tsx) keep branding and interaction consistent.
 
 The initial HTML reads the theme before React mounts. The toggle updates the document theme and attempts to save the preference under `theme`. [Learning progress](../src/hooks/useLearningProgress.ts) uses `techbuddy.academy.v1`. It checks selected course and completed lesson IDs against the catalogue, discards duplicates and falls back to in-memory state if writes fail. These values never grant permissions.
+
+The [guide registry](../src/data/information.ts) supplies public paths, page titles, footer destinations and local Lumi matches. One lazy page renders the guides. The [static entry generator](../scripts/pages.mjs) copies the app shell for direct requests under the Pages base. Offline status uses browser connectivity events. A React error boundary offers reload and Home after a render or lazy import failure. The connected client distinguishes rejected requests, expired sessions and unexpected server failures without displaying server details.
 
 ## 3. Authentication and session lifecycle
 

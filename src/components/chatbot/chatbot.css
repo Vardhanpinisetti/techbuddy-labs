@@ -1,0 +1,569 @@
+.jy-dock,
+.jy-panel {
+  --jy-edge: max(18px, env(safe-area-inset-right));
+  --jy-floor: max(18px, env(safe-area-inset-bottom));
+  color: var(--ink);
+  font:
+    500 15px/1.48 "Inter Variable",
+    sans-serif;
+}
+.jy-dock {
+  --assistant-size: 64px;
+  --assistant-gap: 14px;
+  display: flex;
+  align-items: center;
+  gap: var(--assistant-gap);
+  pointer-events: none;
+  position: fixed;
+  bottom: var(--jy-floor);
+  right: var(--jy-edge);
+  z-index: 18;
+}
+.jy-dock > :is(.jy-launch, .wa-link) {
+  width: var(--assistant-size);
+  height: var(--assistant-size);
+  pointer-events: auto;
+}
+/* Leave room for the fixed launcher at the end of the page. */
+body:has(.jy-dock) :is(main, footer) :focus-visible {
+  scroll-margin-bottom: calc(80px + max(18px, env(safe-area-inset-bottom)));
+}
+body:has(.jy-dock) footer .wrap > div:last-child {
+  padding-right: max(
+    0px,
+    calc(154px + max(18px, env(safe-area-inset-right)) - (100vw - 100%) / 2)
+  );
+}
+@media (max-width: 740px) {
+  body:has(.jy-dock) footer .wrap > div:last-child {
+    padding-right: 0;
+    padding-bottom: calc(38px + max(18px, env(safe-area-inset-bottom)));
+  }
+}
+body:has(header .expanded) .jy-dock {
+  visibility: hidden !important;
+}
+.jy-avatar {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 26%;
+  background: url("/assets/chatbot/jelly-ai-dark.webp") center/120% no-repeat;
+  box-shadow:
+    0 0 0 1px #70ddffba,
+    0 6px 24px #009ede55,
+    0 3px 13px #ff802333;
+}
+[data-theme="light"] .jy-avatar {
+  background-image: url("/assets/chatbot/jelly-ai-light.webp");
+}
+.jy-launch {
+  display: block;
+  border-radius: 27%;
+  position: relative;
+}
+.jy-mascot {
+  display: block;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  transition: transform 0.22s;
+}
+.jy-launch .jy-avatar {
+  animation: jy-float 5s ease-in-out infinite;
+}
+.jy-launch i {
+  position: absolute;
+  border: 1px solid #83e5ff;
+  border-radius: 50%;
+  width: 7px;
+  height: 7px;
+  right: 5%;
+  top: 5%;
+  opacity: 0;
+  animation: jy-rise 6s ease-out infinite;
+  pointer-events: none;
+}
+.jy-launch i + i {
+  right: 18%;
+  animation-delay: 0.6s;
+  width: 4px;
+  height: 4px;
+}
+.jy-dock[data-action="away"] .jy-mascot,
+.jy-dock[data-action="bye"] .jy-mascot {
+  animation: jy-bounce 0.56s ease-out;
+}
+.jy-dock[data-action="bye"] .jy-mascot {
+  animation-direction: reverse;
+}
+@media (hover: hover) and (pointer: fine) {
+  .jy-launch:hover .jy-mascot {
+    transform: translateY(-4px) scale(1.06) rotate(-4deg);
+  }
+  .jy-launch:hover .jy-avatar {
+    box-shadow:
+      0 0 24px #32cfffaa,
+      0 7px 18px #ff852e73;
+  }
+  .jy-options button:hover,
+  .jy-bar button:hover {
+    background: var(--lit);
+    border-color: var(--accent);
+  }
+}
+
+.jy-dock[data-action="hello"] .jy-mascot {
+  animation: jy-wave 1.3s ease-in-out;
+}
+.jy-mascot::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  border-radius: inherit;
+  opacity: 0;
+  box-shadow:
+    -5px -4px 20px #35eaff,
+    6px 6px 22px #ff8224;
+}
+.jy-dock[data-action="hello"] .jy-mascot::before {
+  animation: jy-pulse 1.5s 0.35s ease-out;
+}
+.jy-dock[data-action="hello"]::after {
+  content: "";
+  position: absolute;
+  bottom: calc(100% + 9px);
+  right: calc(var(--assistant-size) / 2 - 8px);
+  width: 16px;
+  height: 16px;
+  background: var(--sea);
+  border: solid var(--rim);
+  border-width: 0 1px 1px 0;
+  transform: rotate(45deg);
+  clip-path: polygon(0 100%, 100% 0, 100% 100%);
+  pointer-events: none;
+  animation: jy-letter 0.25s 0.6s backwards;
+}
+.jy-welcome {
+  pointer-events: none;
+  position: absolute;
+  bottom: calc(100% + 16px);
+  right: 0;
+  width: min(310px, calc(100vw - var(--jy-edge) - 16px));
+  max-height: calc(100dvh - var(--jy-floor) - 100% - 28px);
+  overflow: auto;
+  padding: 18px 20px;
+  text-align: left;
+  border-radius: 22px;
+  border: 1px solid var(--rim);
+  background:
+    radial-gradient(ellipse at top left, #42def72b, transparent 70%),
+    color-mix(in srgb, var(--sea) 88%, transparent);
+  backdrop-filter: blur(22px) saturate(135%);
+  box-shadow:
+    inset 0 1px 1px #a1faff80,
+    0 14px 36px #00152f38,
+    0 0 20px #28dfff19;
+  transform-origin: 90% bottom;
+  animation: jy-arrive 0.32s 0.55s backwards;
+}
+.jy-brand {
+  display: block;
+  color: var(--accent);
+  font: 800 15px var(--head);
+  margin: 0 32px 10px 0;
+}
+.jy-dismiss {
+  pointer-events: auto;
+  position: absolute;
+  right: 4px;
+  top: 6px;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+  border-radius: 50%;
+}
+.jy-dismiss:hover {
+  background: var(--lit);
+}
+.jy-copy p {
+  margin: 0 0 8px;
+  font:
+    500 15px/1.42 "Inter Variable",
+    sans-serif;
+  color: var(--ink);
+}
+.jy-copy p:first-child {
+  font: 800 21px/1.2 var(--head);
+  padding-right: 22px;
+  letter-spacing: -0.6px;
+}
+.jy-copy p:last-child {
+  font-weight: 650;
+}
+.jy-copy span {
+  animation: jy-letter 0.09s backwards;
+}
+.jy-start {
+  pointer-events: auto;
+  margin-top: 5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: linear-gradient(145deg, #ffbf50, #ff7623);
+  color: #091b2e;
+  font: 800 15px var(--head);
+  padding: 0 19px;
+  min-height: 44px;
+  border-radius: 28px;
+  box-shadow: 0 4px 18px #ff802324;
+  transition: transform 0.2s;
+}
+.jy-start:hover {
+  transform: translateY(-2px);
+}
+@media (max-width: 380px) {
+  .jy-welcome {
+    padding: 14px;
+  }
+  .jy-copy p {
+    font-size: 14px;
+  }
+  .jy-copy p:first-child {
+    font-size: 18px;
+  }
+}
+@keyframes jy-letter {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes jy-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.94);
+  }
+}
+@keyframes jy-wave {
+  32% {
+    transform: translateY(-12px) rotate(-7deg) scale(1.05);
+  }
+  52% {
+    transform: translateY(-5px) rotate(6deg);
+  }
+  72% {
+    transform: translateY(-9px) rotate(-3deg);
+  }
+}
+@keyframes jy-pulse {
+  40% {
+    opacity: 0.85;
+    transform: scale(1.09);
+  }
+}
+body:has(.jy-panel[open]) {
+  overflow: hidden;
+}
+dialog.jy-panel {
+  position: fixed;
+  margin: 0;
+  inset: auto var(--jy-edge) calc(var(--jy-floor) + 84px) auto;
+  width: min(390px, calc(100vw - 36px));
+  height: min(564px, calc(100dvh - 130px));
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 26px;
+  border: 1px solid var(--rim);
+  background:
+    radial-gradient(ellipse at 100% 0, #31d7ff24, transparent 56%),
+    var(--header);
+  backdrop-filter: blur(25px);
+  box-shadow:
+    0 20px 62px #00102455,
+    inset 0 1px 1px #74dcff66;
+}
+.jy-panel[open] {
+  display: flex;
+  flex-direction: column;
+  animation: jy-in 0.22s ease-out;
+}
+.jy-panel::backdrop {
+  background: #00162d47;
+}
+.jy-bar {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 16px 12px 16px 18px;
+  border-bottom: 1px solid var(--rim);
+  background: linear-gradient(115deg, #48eaff15, transparent);
+}
+.jy-bar .jy-avatar {
+  width: 46px;
+  height: 46px;
+  flex: none;
+  margin-right: 10px;
+}
+.jy-bar > div {
+  flex: 1;
+}
+.jy-bar strong {
+  display: block;
+  font: 800 20px/1.25 var(--head);
+  letter-spacing: -0.6px;
+}
+.jy-panel small {
+  display: block;
+  font-size: 12px;
+  color: var(--copy);
+}
+.jy-bar button,
+.jy-compose button {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 40px;
+  border-radius: 50%;
+  flex: none;
+}
+.jy-bar svg {
+  width: 18px;
+}
+.jy-stream {
+  overflow: auto;
+  overscroll-behavior: contain;
+  flex: 1;
+  padding: 18px;
+  scrollbar-width: thin;
+}
+.jy-text,
+.jy-thinking {
+  width: fit-content;
+  max-width: 95%;
+  border-radius: 16px 16px 16px 4px;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  background: var(--glass);
+  border: 1px solid var(--rim);
+  padding: 12px 15px;
+  margin-bottom: 12px;
+  animation: jy-in 0.2s ease-out;
+}
+.jy-mine {
+  margin-left: auto;
+  border-radius: 16px 16px 4px;
+  background: var(--lit);
+}
+.jy-text a,
+.jy-add {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 6px;
+  min-height: 36px;
+  color: var(--accent);
+  font-weight: 750;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.jy-options {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.jy-options button {
+  font-size: 14px;
+  padding: 9px 14px;
+  min-height: 40px;
+  text-align: left;
+  background: var(--sea);
+  border: 1px solid color-mix(in srgb, var(--accent) 60%, transparent);
+  border-radius: 22px;
+  transition: background 0.2s;
+}
+.jy-panel form.jy-compose {
+  display: block;
+  border-radius: 0;
+  border: 0;
+  box-shadow: none;
+  border-top: 1px solid var(--rim);
+  padding: 14px 16px;
+  background: var(--sea);
+}
+.jy-compose > div {
+  border: 1px solid color-mix(in srgb, var(--ink) 50%, transparent);
+  border-radius: 28px;
+  padding: 5px;
+  display: flex;
+  align-items: center;
+}
+.jy-compose > div:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent);
+}
+.jy-panel .jy-compose input:focus-visible {
+  outline: none;
+}
+.jy-dock[data-action="success"] .jy-mascot {
+  animation: jy-bounce 0.65s ease-out;
+}
+.jy-dock[data-action="success"] i {
+  animation: jy-rise 0.9s ease-out;
+}
+.jy-panel .jy-compose input {
+  border: 0;
+  box-shadow: none;
+  flex: 1;
+  min-width: 0;
+  font-size: 16px;
+  padding: 6px 10px;
+  border-radius: 24px;
+  background: transparent;
+  color: var(--ink);
+}
+.jy-compose input::placeholder {
+  color: var(--copy);
+}
+.jy-compose button {
+  width: 40px;
+  background: linear-gradient(145deg, #ffbd4b, #ff7527);
+  color: #102032;
+}
+.jy-compose small {
+  text-align: center;
+  margin-top: 7px;
+}
+.jy-compose [role="alert"] {
+  display: block;
+  margin-bottom: 6px;
+}
+.jy-panel :focus-visible,
+.jy-dock :focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+.jy-thinking i {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  background: var(--accent);
+  border-radius: 50%;
+  margin-left: 4px;
+  animation: jy-dot 0.65s alternate infinite;
+}
+.jy-thinking i:nth-of-type(2) {
+  animation-delay: 0.12s;
+}
+.jy-thinking i:last-child {
+  animation-delay: 0.24s;
+}
+.jy-panel[data-phase="thinking"] .jy-avatar {
+  animation: jy-float 1s infinite;
+}
+.jy-panel[data-phase="reply"] .jy-avatar {
+  animation: jy-bounce 0.5s;
+}
+@keyframes jy-in {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+}
+@keyframes jy-dot {
+  to {
+    transform: translateY(-5px);
+    opacity: 0.4;
+  }
+}
+@keyframes jy-rise {
+  0%,
+  70% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+  78% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-6px, -26px);
+  }
+}
+@keyframes jy-float {
+  50% {
+    transform: translateY(-4px) scale(1.025);
+    opacity: 0.94;
+  }
+}
+@keyframes jy-bounce {
+  40% {
+    transform: translateY(-6px) rotate(-6deg);
+  }
+  75% {
+    transform: rotate(4deg);
+  }
+}
+@media (max-width: 740px) {
+  .jy-dock {
+    --assistant-size: 52px;
+  }
+}
+@media (max-width: 600px), (max-height: 600px) {
+  dialog.jy-panel {
+    inset: calc(var(--jy-top, 0px) + env(safe-area-inset-top) + 6px) auto auto
+      6px;
+    width: calc(100vw - 12px);
+    height: calc(var(--jy-height, 100dvh) - 12px - env(safe-area-inset-top));
+    padding-bottom: env(safe-area-inset-bottom);
+    border-radius: 20px;
+  }
+  .jy-bar {
+    padding: 10px;
+    gap: 0;
+  }
+  .jy-bar .jy-avatar {
+    width: 37px;
+    height: 37px;
+    margin-right: 7px;
+  }
+  .jy-bar strong {
+    font-size: 18px;
+  }
+  .jy-bar small {
+    font-size: 11px;
+  }
+  .jy-stream {
+    padding: 14px;
+  }
+  .jy-panel form.jy-compose {
+    padding: 9px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .jy-dock[data-action="hello"]::after {
+    animation: none;
+  }
+  :is(.jy-panel, .jy-panel *, .jy-dock *),
+  .jy-mascot::before {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}
+.paused :is(.jy-panel, .jy-dock *, .jy-panel *),
+.paused .jy-dock[data-action="hello"]::after,
+.paused .jy-mascot::before {
+  animation: none !important;
+  transition: none !important;
+}
+@media (max-height: 460px) {
+  .jy-welcome {
+    pointer-events: auto;
+  }
+}
