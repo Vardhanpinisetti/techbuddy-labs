@@ -1,5 +1,6 @@
 import { Artwork } from "./Artwork";
-import { useOutletContext } from "react-router";
+import { useLocation, useOutletContext } from "react-router";
+import { useEffect, type RefObject } from "react";
 import { useImperativeHandle, useState, type FormEvent, type Ref } from "react";
 import {
   ArrowUpRight,
@@ -24,9 +25,14 @@ async function simulateSubmission(_data: FormData) {
 }
 export type Inquiry = { selectService: (name: string) => void };
 export default function Contact({ ref }: { ref: Ref<Inquiry> }) {
-  const [draft, updateDraft] =
+  const location = useLocation();
+  const [draft, updateDraft, brief] =
     useOutletContext<
-      [Record<string, string>, (data: Record<string, string>) => void]
+      [
+        Record<string, string>,
+        (data: Record<string, string>) => void,
+        RefObject<string>,
+      ]
     >();
   const [subject, choose] = useState("");
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -36,6 +42,17 @@ export default function Contact({ ref }: { ref: Ref<Inquiry> }) {
     setErrors((current) => ({ ...current, [key]: "", form: "" }));
     setStatus("");
   }
+  useEffect(() => {
+    if (location.hash !== "#contact" || !brief.current || busy) return;
+    const message = [draft.message, brief.current].filter(Boolean).join("\n\n");
+    brief.current = "";
+    updateDraft({ ...draft, message });
+    clearFeedback("message");
+    if (!subject.trim()) {
+      choose("Project enquiry");
+      clearFeedback("subject");
+    }
+  }, [location, brief, busy, draft, updateDraft, subject]);
   useImperativeHandle(ref, () => ({
     selectService(name) {
       choose(name);
@@ -152,7 +169,14 @@ export default function Contact({ ref }: { ref: Ref<Inquiry> }) {
                   <span className="sr-only">{name}</span>
                 </label>
                 {key === "message" ? (
-                  <textarea {...props} rows={3} />
+                  <textarea
+                    {...props}
+                    defaultValue={undefined}
+                    value={draft.message ?? ""}
+                    onInput={undefined}
+                    onChange={props.onInput}
+                    rows={3}
+                  />
                 ) : (
                   <input
                     {...props}

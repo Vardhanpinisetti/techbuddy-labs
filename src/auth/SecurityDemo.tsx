@@ -11,6 +11,16 @@ type Project = {
   status: string;
 };
 const unavailable = "Demo server unavailable. Please try again.";
+function failure(error: unknown) {
+  if (error instanceof ApiError) {
+    if (error.status === 403)
+      return "Access denied. Check your permissions or sign in again.";
+    if (error.status === 404) return "That resource is unavailable.";
+    if (error.status === 500)
+      return "Unexpected server error. Please try again.";
+  }
+  return unavailable;
+}
 function projects(id: number) {
   return "/tenants/" + id + "/projects";
 }
@@ -38,7 +48,13 @@ export default function SecurityDemo() {
         if (!active) return;
         setProfile(user);
         setItems(list);
-        setMessage(membership ? "" : "No assigned business.");
+        setMessage(
+          membership
+            ? list.length
+              ? ""
+              : "No projects in this business yet."
+            : "No assigned business.",
+        );
       } catch (error) {
         if (!active) return;
         setProfile(undefined);
@@ -46,7 +62,7 @@ export default function SecurityDemo() {
         setMessage(
           error instanceof ApiError && error.status === 401
             ? "Sign in required. Your session is missing or has expired."
-            : unavailable,
+            : failure(error),
         );
       } finally {
         if (active) setChecking(false);
@@ -95,12 +111,7 @@ export default function SecurityDemo() {
         setProfile(undefined);
         setItems([]);
         setMessage("Session expired. Sign in again.");
-      } else
-        setMessage(
-          error instanceof ApiError && [403, 404].includes(error.status)
-            ? "Access unavailable. Refresh your permissions."
-            : unavailable,
-        );
+      } else setMessage(failure(error));
     } finally {
       setBusy(false);
     }

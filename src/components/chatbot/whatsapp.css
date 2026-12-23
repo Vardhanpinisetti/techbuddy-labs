@@ -1,0 +1,109 @@
+.wa-link {
+  position: relative;
+  border-radius: 50%;
+}
+.wa-icon {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background:
+    url("/assets/chatbot/whatsapp.svg") center / 60% no-repeat,
+    radial-gradient(ellipse 69% 40% at 35% 7%, #ffffff73, transparent 92%),
+    radial-gradient(
+      ellipse 90% 65% at 40% -12%,
+      #ffffff22 95%,
+      transparent 98%
+    ),
+    radial-gradient(
+      circle at 42% 31%,
+      #41e984,
+      #25d366 48%,
+      #0daf56 88%,
+      #088b49
+    );
+  box-shadow:
+    inset 0 1px 3px #ffffffda,
+    inset 0 -3px 6px #00582e40,
+    0 0 0 1px #b5ffdfaa,
+    0 5px 16px #002b3540,
+    0 0 19px #25d36644;
+  animation: jy-float 5s ease-in-out infinite;
+  transition:
+    scale 0.22s ease,
+    filter 0.22s ease;
+}
+.wa-icon::before {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  border: 1px solid #25d366;
+  opacity: 0;
+  animation: wa-ripple 7s 1s ease-out infinite;
+}
+@keyframes wa-ripple {
+  0% {
+    opacity: 0;
+    transform: scale(1);
+  }
+  4% {
+    opacity: 0.65;
+  }
+  21%,
+  100% {
+    opacity: 0;
+    transform: scale(1.3);
+  }
+}
+.wa-tooltip {
+  position: absolute;
+  right: calc(100% + 12px);
+  top: 50%;
+  translate: 0 -50%;
+  width: max-content;
+  max-width: calc(
+    100vw - var(--jy-edge) - 2 * var(--assistant-size) - var(--assistant-gap) -
+      26px
+  );
+  padding: 9px 13px;
+  border: 1px solid var(--rim);
+  background: var(--sea);
+  color: var(--ink);
+  font: 700 14px/1.4 var(--head);
+  border-radius: 14px;
+  box-shadow: 0 6px 18px #002c4233;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.16s;
+}
+.wa-tooltip::after {
+  content: "";
+  position: absolute;
+  inset: 0 -12px 0 100%;
+}
+.wa-link:focus-visible .wa-tooltip {
+  visibility: visible;
+  opacity: 1;
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  html:not(.paused) .wa-link:hover .wa-icon {
+    scale: 1.06;
+    filter: brightness(1.06) drop-shadow(0 0 7px #25d36680);
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .wa-link:hover .wa-tooltip {
+    visibility: visible;
+    opacity: 1;
+  }
+}
+.paused .wa-icon::before {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .wa-icon::before {
+    animation: none;
+  }
+}

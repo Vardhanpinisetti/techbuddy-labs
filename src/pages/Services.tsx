@@ -1,5 +1,5 @@
 import { useState, useRef } from "react";
-import { Link } from "react-router";
+import { Link, useLocation } from "react-router";
 import { motion } from "framer-motion";
 import {
   ArrowRight,
@@ -199,6 +199,7 @@ const questions = [
   ],
 ] as const;
 export default function Services() {
+  const { search } = useLocation();
   return (
     <div className="sv">
       <OceanHero>
@@ -221,7 +222,7 @@ export default function Services() {
         </div>
       </OceanHero>
       <div className="sv-body">
-        <Catalogue />
+        <Catalogue key={search} />
         <section>
           <h2>How We Work</h2>
           <p>

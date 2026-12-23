@@ -4,9 +4,13 @@ A technology startup website and extended web development assessment. The same u
 
 [Live website](https://vardhanpinisetti.github.io/techbuddy-labs/) · [GitHub repository](https://github.com/Vardhanpinisetti/techbuddy-labs) · [Page gallery](#page-gallery) · [Technical answers](docs/SCENARIO-ANSWERS.md)
 
-**The public site still shows the earlier release.** The extended assessment is local and unpublished. A clone only contains published work. Use the supplied working copy to evaluate these additions until they are published.
+**Two ways to review the project.** GitHub Pages serves a static demonstration with simulated account screens. The connected security exercise runs locally with fictional businesses. The published URL reflects the last successful Pages workflow on main. A local preview can include changes still awaiting publication.
 
 ## What to try
+
+**Lumi AI — Your Digital Buddy** greets visitors automatically about three seconds after a public page loads. Choose **Let's Chat** to explore services, courses and demo roles or prepare a project brief. Lumi is a website-aware conversational assistant. It matches questions to local rules and curated content without a generative AI model or remote inference. Leave personal details out of the chat.
+
+Dismiss the greeting or open the chat to silence the welcome for the rest of the tab session. The jellyfish launcher stays available. In development, add `?resetWelcome` to a public page URL to test the greeting again.
 
 | Route | Reviewer journey |
 |---|---|
@@ -20,9 +24,15 @@ A technology startup website and extended web development assessment. The same u
 
 The responsive menu supports keyboard navigation and focus return. The theme persists locally. Use the pause control for decorative motion or the system reduced-motion preference.
 
+### Help, policies and contact shortcuts
+
+The footer links to the searchable **Help Center**, Privacy Policy, Terms of Service, Cookie Policy, Disclaimer, Accessibility Statement and Security Policy. These pages explain this assessment implementation. Ask Lumi for a guide by name. WhatsApp opens its general Web or mobile destination without selecting a contact or sending text.
+
+[Release features and review steps](docs/FEATURES.md) · [Submission checklist](docs/SUBMISSION-CHECKLIST.md)
+
 ## Page gallery
 
-Step 10 captures of the working application with reduced motion. The connected views hide the synthetic account identifier. Select a link for a larger crop.
+The gallery combines the Step 10 baseline with current Help Center captures in both themes. Screenshots use reduced motion. The connected views hide the synthetic account identifier. Select a link for a larger crop.
 
 | Dark desktop | Light desktop |
 |---|---|
@@ -42,6 +52,7 @@ Step 10 captures of the working application with reduced motion. The connected v
 | Login | [Desktop](screenshots/assessment/login-dark-1440.webp) · [Mobile](screenshots/assessment/login-dark-390.webp) | [Desktop](screenshots/assessment/login-light-1440.webp) · [Mobile](screenshots/assessment/login-light-390.webp) |
 | Sign up | [Desktop](screenshots/assessment/signup-dark-1440.webp) · [Mobile](screenshots/assessment/signup-dark-390.webp) | [Desktop](screenshots/assessment/signup-light-1440.webp) · [Mobile](screenshots/assessment/signup-light-390.webp) |
 | Forgot password | [Desktop](screenshots/assessment/forgot-password-dark-1440.webp) · [Mobile](screenshots/assessment/forgot-password-dark-390.webp) | [Desktop](screenshots/assessment/forgot-password-light-1440.webp) · [Mobile](screenshots/assessment/forgot-password-light-390.webp) |
+| Help Center | [Desktop](screenshots/assessment/help-dark-1440.webp) · [Mobile](screenshots/assessment/help-dark-390.webp) | [Desktop](screenshots/assessment/help-light-1440.webp) · [Mobile](screenshots/assessment/help-light-390.webp) |
 | Security demo | [Desktop](screenshots/assessment/security-demo-dark-1440.webp) · [Mobile](screenshots/assessment/security-demo-dark-390.webp) | [Desktop](screenshots/assessment/security-demo-light-1440.webp) · [Mobile](screenshots/assessment/security-demo-light-390.webp) |
 
 ## Run locally
@@ -100,6 +111,6 @@ npm.cmd run build:connected
 
 Both build commands type-check. The [Pages workflow](.github/workflows/pages.yml) publishes only `dist/`. The connected build produces `connected-dist/` and `server/dist/` for [local HTTPS](docs/SECURITY.md). Building alone publishes nothing.
 
-Step 10 recorded 37 passing Chrome tests, five passing API groups, 40 static route checks and 234 responsive combinations. Mobile blocking time remains variable. Physical devices and human screen-reader use still need review.
+Historical baseline from Step 10 included 37 passing Chrome tests, five passing API groups, 40 static route checks and 234 responsive combinations. Mobile blocking time remains variable. Physical devices and human screen-reader use still need review.
 
 [Architecture](docs/ARCHITECTURE.md) · [API](docs/API.md) · [Security](docs/SECURITY.md) · [Performance](docs/PERFORMANCE.md) · [Accessibility](docs/ACCESSIBILITY.md) · [QA report](docs/QA-REPORT.md) · [Checklist](docs/SUBMISSION-CHECKLIST.md)

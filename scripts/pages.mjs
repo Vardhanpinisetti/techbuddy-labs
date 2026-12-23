@@ -7,6 +7,13 @@ for (const route of [
   "services",
   "careers",
   "about",
+  "privacy-policy",
+  "terms-of-service",
+  "cookie-policy",
+  "disclaimer",
+  "accessibility",
+  "security",
+  "help",
 ]) {
   await mkdir("dist/" + route, { recursive: true });
   await copyFile("dist/index.html", "dist/" + route + "/index.html");
