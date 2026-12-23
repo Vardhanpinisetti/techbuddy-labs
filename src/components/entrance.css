@@ -1,0 +1,82 @@
+.tbl-intro {
+  --water: url(/ocean.webp);
+  --veil: #001527bb;
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  font: 800 clamp(30px, 6vmin, 64px)/1 var(--head);
+  color: var(--ink);
+  background:
+    radial-gradient(ellipse at 50% 0%, transparent, var(--veil) 70%),
+    var(--water) center/cover var(--sea);
+  animation: tbl-out 6s ease-in-out both;
+}
+[data-theme="light"] .tbl-intro {
+  --water: url(/lagoon.webp);
+  --veil: #e4fbffcc;
+}
+@media (max-width: 740px) {
+  .tbl-intro { --water: url(/ocean-mobile.webp); }
+  [data-theme="light"] .tbl-intro { --water: url(/lagoon-mobile.webp); }
+}
+.tbl-scene {
+  display: grid;
+  justify-items: center;
+  gap: .45em;
+}
+.tbl-scene svg {
+  width: 2.45em;
+  overflow: visible;
+  filter: drop-shadow(0 6px 18px #ff871f40);
+}
+.tbl-scene path {
+  transform-origin: center;
+  animation: tbl-assemble 3s cubic-bezier(.22,.6,.22,1) both;
+}
+.tbl-scene path:nth-of-type(2) { animation-delay: 0.12s; }
+.tbl-scene path:nth-of-type(3) { animation-delay: 0.24s; }
+.tbl-scene path:nth-of-type(4) { animation-delay: 0.36s; }
+.tbl-scene path:nth-of-type(1) { --from: translate(-85%, -20%) rotate(-25deg); }
+.tbl-scene path:nth-of-type(2) { --from: translate(30%, -65%) rotate(20deg); }
+.tbl-scene path:nth-of-type(3) { --from: translate(75%, 30%) rotate(-30deg); }
+.tbl-scene path:nth-of-type(4) { --from: translate(-45%, 45%) rotate(35deg); }
+.tbl-name {
+  letter-spacing: -.05em;
+  animation: tbl-rise 0.76s 3.28s ease-out both;
+}
+.tbl-name::after {
+  content: "";
+  display: block;
+  height: 2px;
+  margin-top: .54em;
+  background: linear-gradient(90deg, transparent, #27d7f4, #ff972c, transparent);
+  animation: tbl-line 0.96s 3.68s ease-out both;
+}
+.tbl-skip {
+  position: absolute;
+  bottom: max(24px, env(safe-area-inset-bottom));
+  font-size: 14px;
+  font-weight: 600;
+}
+@keyframes tbl-assemble {
+  from { transform: var(--from); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+@keyframes tbl-rise {
+  from { opacity: 0; transform: translateY(14px); }
+}
+@keyframes tbl-line {
+  from { transform: scaleX(0); }
+}
+@keyframes tbl-out {
+  0%, 83% { opacity: 1; }
+  100% { opacity: 0; visibility: hidden; }
+}
+.paused .tbl-intro { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .tbl-intro { display: none; }
+}
