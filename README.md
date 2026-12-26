@@ -1,10 +1,41 @@
 # TechBuddy Labs
 
-[Visit the live website](https://vardhanpinisetti.github.io/techbuddy-labs/) · [Screenshot gallery](#page-gallery) · [Local setup](#run-locally) · [Architecture](docs/ARCHITECTURE.md) · [Technical answers](docs/SCENARIO-ANSWERS.md)
+[Visit the live website](https://vardhanpinisetti.github.io/techbuddy-labs/) · [Five project PDFs](#assessment-documents) · [Screenshot gallery](#page-gallery) · [Local setup](#run-locally) · [Architecture](docs/ARCHITECTURE.md) · [Technical answers](docs/SCENARIO-ANSWERS.md)
 
 **TechBuddy Labs** is a web developer assessment built around three visitor journeys. A business owner can turn a service choice into a project brief, a learner can resume a course, and a candidate can practise applying for a role. All three work in a browser without an account.
 
-[![TechBuddy Labs homepage in dark mode with the ocean scene, project actions and contact assistants](screenshots/tour/home.webp)](https://vardhanpinisetti.github.io/techbuddy-labs/)
+| Homepage · Dark mode | Homepage · Light mode |
+|---|---|
+| [![Desktop homepage with project actions, the jellyfish and both visitor assistants in dark mode](screenshots/tour/home.webp)](screenshots/tour/home.webp) | [![Desktop homepage with project actions, the jellyfish and both visitor assistants in light mode](screenshots/tour/home-light.webp)](screenshots/tour/home-light.webp) |
+
+## What we built
+
+The website connects **five digital services, six short courses and four sample roles** through one responsive interface. A visitor can start with a question in Lumi, follow a suggestion to the right page and keep their place as they explore. For example, a learner can finish the first of four lessons, close the browser and return to the next lesson on the same device and browser profile.
+
+The assessment also demonstrates what changes when a website needs private data. The public site runs entirely in the browser. A separate local version connects the same login screen to a server that checks who signed in, which business they belong to and what they can change.
+
+| Area | Implementation | How to see it |
+|---|---|---|
+| Design and motion | Shared navigation, ocean artwork, a skippable logo animation and two persistent color themes | Switch themes, pause motion and visit another page. |
+| Discovery and forms | Search, combined filters, service-specific enquiries and validation before simulated submission | Compare services or try an application with an empty required field. |
+| Learning | Six courses with 24 lessons, practice exercises and browser-local completion tracking | Complete a lesson, refresh and choose **Continue Learning**. |
+| Accessibility | Skip navigation, keyboard controls, focus restoration and reduced motion | Open a course using the keyboard, then press Escape to return to its button. |
+| Engineering | Lazy-loaded routes, responsive images, automated browser checks and static entry pages | Refresh a direct link such as [Academy](https://vardhanpinisetti.github.io/techbuddy-labs/academy/) on GitHub Pages. |
+| Access control | Local server sessions and project permissions for two fictional businesses | Compare an administrator with a read-only member in the [connected demo](#connected-security-demo). |
+
+## Assessment documents
+
+Start with the **PRD** for the product scope or the **Feature Ticket List** to trace individual requirements to implementation and test evidence. Each link opens a PDF on GitHub. Use the download button to read it offline.
+
+| Document | What it covers | Pages |
+|---|---|---:|
+| [01 · Product Requirements Document (PRD)](docs/management/01_TechBuddy_Labs_PRD.pdf) | Audience, visitor journeys, priorities, acceptance criteria and future scope | 8 |
+| [02 · Technical Architecture](docs/management/02_TechBuddy_Labs_Technical_Architecture.pdf) | System diagrams, React components, API flows, SQLite relationships and deployment | 9 |
+| [03 · Security & Access](docs/management/03_TechBuddy_Labs_Security_and_Access.pdf) | Roles, tenant boundaries, session lifecycle, request validation and security limitations | 9 |
+| [04 · Frontend Specification](docs/management/04_TechBuddy_Labs_Frontend_Specification.pdf) | Brand, typography, color palettes, layouts, motion, interactions and accessibility | 12 |
+| [05 · Feature Ticket List](docs/management/05_TechBuddy_Labs_Feature_Tickets.pdf) | 40 assessment tickets across 20 epics, with priorities, dependencies, evidence and limitations | 24 |
+
+The five documents cover **62 pages**. A completed simulation means the assessment interaction works within its stated scope. Real recruiting, enrollment, email delivery and production account registration remain outside that scope.
 
 ## Choose a demo
 
@@ -50,15 +81,29 @@ Dark and light themes use separate ocean artwork, responsive WebP images and loc
 
 The following screenshots were captured from the deployed website. Select an image to inspect the full view.
 
-| Service capabilities | Academy search results |
+| Services · Dark mode | Services · Light mode |
 |---|---|
-| ![AI and automation capabilities in light mode](screenshots/tour/services.webp) | ![Web development course results in dark mode](screenshots/tour/academy.webp) |
-| **Practice application** | **Help Center** |
-| ![Empty demo application form for a fictional role](screenshots/tour/careers.webp) | ![Expanded Academy progress FAQ](screenshots/tour/help.webp) |
+| [![AI and automation capability details in dark mode](screenshots/tour/services-dark.webp)](screenshots/tour/services-dark.webp) | [![AI and automation capability details in light mode](screenshots/tour/services.webp)](screenshots/tour/services.webp) |
 
-| Mobile homepage | Mobile assistant |
+| Academy · Dark mode | Academy · Light mode |
 |---|---|
-| <img src="screenshots/tour/mobile.webp" width="300" alt="Light theme homepage with the mobile navigation and floating assistants"> | <img src="screenshots/tour/lumi.webp" width="300" alt="Lumi linking to the Privacy Policy from a mobile conversation"> |
+| [![Two web development courses after filtering in dark mode](screenshots/tour/academy.webp)](screenshots/tour/academy.webp) | [![Two web development courses after filtering in light mode](screenshots/tour/academy-light.webp)](screenshots/tour/academy-light.webp) |
+
+| Careers · Dark mode | Careers · Light mode |
+|---|---|
+| [![Empty practice application for Frontend Developer in dark mode](screenshots/tour/careers-dark.webp)](screenshots/tour/careers-dark.webp) | [![Empty practice application for Frontend Developer in light mode](screenshots/tour/careers.webp)](screenshots/tour/careers.webp) |
+
+| Help Center · Dark mode | Help Center · Light mode |
+|---|---|
+| [![Academy search with an expanded progress FAQ in dark mode](screenshots/tour/help.webp)](screenshots/tour/help.webp) | [![Academy search with an expanded progress FAQ in light mode](screenshots/tour/help-light.webp)](screenshots/tour/help-light.webp) |
+
+| Mobile home · Dark mode | Mobile home · Light mode |
+|---|---|
+| [<img src="screenshots/tour/mobile-dark.webp" width="270" alt="Mobile navigation, homepage artwork and assistants in dark mode">](screenshots/tour/mobile-dark.webp) | [<img src="screenshots/tour/mobile.webp" width="270" alt="Mobile navigation, homepage artwork and assistants in light mode">](screenshots/tour/mobile.webp) |
+
+| Lumi AI · Dark mode | Lumi AI · Light mode |
+|---|---|
+| [<img src="screenshots/tour/lumi-dark.webp" width="270" alt="Mobile conversation linking to the privacy policy in dark mode">](screenshots/tour/lumi-dark.webp) | [<img src="screenshots/tour/lumi.webp" width="270" alt="Mobile conversation linking to the privacy policy in light mode">](screenshots/tour/lumi.webp) |
 
 ### Additional page captures
 
@@ -81,7 +126,7 @@ These earlier assessment captures show the underlying page layouts in both theme
 
 Use **Node.js 24.14 or newer within 24.x**, npm and an interactive terminal. Commands below use Windows PowerShell. On macOS or Linux use `npm` in place of `npm.cmd`.
 
-For a published checkout run the first two commands. For a downloaded copy, extract the archive and open the folder containing `package.json` instead.
+Check your installation with `node --version` and `npm.cmd --version`. With Git installed, clone the repository once. For a downloaded copy, extract the archive and open the folder containing `package.json` instead.
 
 ```powershell
 git clone https://github.com/Vardhanpinisetti/techbuddy-labs.git
@@ -95,7 +140,19 @@ npm.cmd ci
 npm.cmd run dev
 ```
 
-Open the Local URL printed by Vite. Use sample details only. All account actions are simulated. No backend is required. Stop with Ctrl+C before changing modes.
+Open the **Local** URL printed by Vite, usually [http://localhost:5173/](http://localhost:5173/). If that port is occupied, use the address Vite prints. Switch to light mode, open Academy and refresh. The same theme should still be active. Use sample details only. All account actions are simulated. No backend is required. Stop with Ctrl+C before changing modes.
+
+### Preview the GitHub Pages build
+
+Run these commands from the project root after installing the frontend dependencies. The second command creates direct entry pages and the custom 404 fallback.
+
+```powershell
+npm.cmd run build -- --base=/techbuddy-labs/
+node scripts/pages.mjs
+npm.cmd run preview -- --base=/techbuddy-labs/
+```
+
+Visit [the local preview](http://localhost:4173/techbuddy-labs/) on the printed port. Keep the `/techbuddy-labs/` prefix and refresh `/techbuddy-labs/services/` to check the asset paths. This preview stays on your computer. Press Ctrl+C to stop it.
 
 ### Connected security demo
 
